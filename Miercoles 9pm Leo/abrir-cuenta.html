@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" sizes="32x32" href="IMAGEN/favicon.jpeg">
+  <title>Cuenta de Ahorros BCP | Abre tu cuenta de ahorros BCP con tu DNI</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap");
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --azul: #002a8d;
+      --azul-barra: #002b8f;
+      --azul-vivo: #1450ff;
+      --naranja: #ff7a00;
+      --texto: #202e44;
+      --gris: #6b7280;
+    }
+    body { font-family: "Nunito Sans", "Segoe UI", Arial, sans-serif; color: var(--texto); background: #f3f5f9; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ---------- Barra superior ---------- */
+    .barra { background: var(--azul-barra); border-top: 1px solid #fff; color: #fff; }
+    .barra__in {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1600px; height: 63px; margin: 0 auto; padding: 0 24px;
+    }
+    .barra__marca { display: flex; align-items: center; gap: 14px; }
+    .logo { display: inline-block; line-height: 0; }
+    .logo svg { width: 96px; height: 28px; }
+    .barra__nombre { padding-left: 12px; border-left: 1px solid rgba(255,255,255,.7); font-size: 16px; font-weight: 700; letter-spacing: 1px; line-height: 1; }
+    .btn-borde {
+      height: 40px; padding: 0 16px; border: 1.5px solid #fff; border-radius: 20px;
+      font-size: 14px; font-weight: 700; color: #fff; transition: background .2s, color .2s;
+    }
+    .btn-borde:hover, .btn-borde:focus-visible { background: #fff; color: var(--azul); outline: none; }
+
+    /* ---------- Carrusel ---------- */
+    .hero { position: relative; height: 450px; overflow: hidden; background: #002b8f; color: #fff; }
+    .hero__arte { position: absolute; top: 0; right: 0; height: 450px; width: auto; pointer-events: none; }
+    .hero__in { position: relative; z-index: 2; max-width: 1600px; height: 100%; margin: 0 auto; padding: 0 24px; }
+    .textos { display: grid; height: 100%; margin-left: 326px; }
+    .texto {
+      grid-area: 1 / 1; align-self: center; max-width: 470px;
+      opacity: 0; visibility: hidden; transform: translateY(14px);
+      transition: opacity .5s ease, transform .5s ease, visibility 0s linear .5s;
+    }
+    .texto.activo { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+    .texto h2 { font-size: 48px; line-height: 1.1; font-weight: 600; letter-spacing: .2px; }
+    .texto p { margin: 16px 0 24px; font-size: 16px; line-height: 1.75; }
+    .btn-naranja {
+      display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 24px;
+      background: var(--naranja); color: #fff; font-size: 16px; font-weight: 700;
+      transition: background .2s, box-shadow .2s;
+    }
+    .btn-naranja:hover, .btn-naranja:focus-visible { background: #f06c00; box-shadow: 0 4px 14px rgba(255,122,0,.45); outline: none; }
+    .flecha {
+      position: absolute; z-index: 3; top: 50%; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%;
+      display: grid; place-items: center; background: rgba(150,168,220,.9); transition: background .2s, transform .2s;
+    }
+    .flecha:hover, .flecha:focus-visible { background: #fff; outline: none; }
+    .flecha svg { width: 24px; height: 24px; fill: none; stroke: #0b2e8f; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .flecha--ant { left: 34px; }
+    .flecha--sig { right: 36px; }
+
+    .controles { display: flex; align-items: center; justify-content: center; gap: 12px; height: 72px; }
+    .puntos { display: flex; align-items: center; gap: 6px; }
+    .punto { width: 10px; height: 10px; border-radius: 5px; background: #d6dde6; transition: width .25s, background .25s; }
+    .punto.activo { width: 16px; background: #3b6cf0; }
+    .pausa { display: grid; place-items: center; width: 28px; height: 28px; margin-left: 12px; color: #0b2e8f; }
+    .pausa svg { width: 18px; height: 18px; fill: currentColor; }
+    .pausa .i-play { display: none; }
+    .pausa[aria-pressed="true"] .i-play { display: block; }
+    .pausa[aria-pressed="true"] .i-pausa { display: none; }
+
+    /* ---------- Tipos de cuenta ---------- */
+    .cuentas { padding: 40px 32px 70px; }
+    .cuentas h2 { margin-bottom: 52px; text-align: center; font-size: 32px; font-weight: 600; color: var(--azul); }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 1830px; margin: 0 auto; }
+    .cuenta {
+      display: flex; flex-direction: column; padding: 46px 28px 28px; border-radius: 12px; background: #fff;
+      box-shadow: 0 1px 4px rgba(20,40,100,.08); transition: transform .2s, box-shadow .2s;
+    }
+    .cuenta:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(20,40,100,.16); }
+    .cuenta h3 { margin-bottom: 14px; font-size: 20px; font-weight: 700; color: var(--azul); letter-spacing: .3px; }
+    .cuenta p { min-height: 44px; font-size: 14px; line-height: 1.45; color: var(--gris); }
+    .cuenta p b { color: var(--texto); font-weight: 700; }
+    .cuenta__pie { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 22px; }
+    .cuenta__pie small { display: block; font-size: 14px; }
+    .cuenta__pie strong { display: block; margin-top: 4px; font-size: 16px; font-weight: 800; }
+    .btn-abrir {
+      flex: none; height: 34px; padding: 0 12px; border-radius: 17px; background: var(--naranja);
+      color: #fff; font-size: 12px; font-weight: 700; transition: background .2s, box-shadow .2s;
+    }
+    .btn-abrir:hover, .btn-abrir:focus-visible { background: #f06c00; box-shadow: 0 4px 12px rgba(255,122,0,.4); outline: none; }
+
+    /* ---------- Pie ---------- */
+    .pie { padding: 26px 24px 34px; border-top: 1px solid #dfe3ea; background: #fff; font-size: 12.5px; line-height: 1.6; color: #4b5568; }
+    .pie__in { display: flex; justify-content: space-between; gap: 24px; max-width: 1600px; margin: 0 auto; }
+    .pie a { font-weight: 700; color: var(--azul); }
+    .pie a:hover { text-decoration: underline; }
+
+    /* ---------- Ventana para abrir cuenta ---------- */
+    dialog { margin: auto; width: min(440px, calc(100vw - 32px)); padding: 28px; border: 0; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,20,80,.35); }
+    dialog::backdrop { background: rgba(0,20,80,.55); }
+    dialog h3 { margin-bottom: 6px; font-size: 22px; color: var(--azul); }
+    dialog .sub { margin-bottom: 18px; font-size: 14px; color: var(--gris); }
+    dialog label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
+    dialog input {
+      width: 100%; height: 48px; padding: 0 14px; border: 1px solid #31456d; border-radius: 8px; font: inherit; font-size: 16px; outline: none;
+    }
+    dialog input:focus { border-color: var(--azul-vivo); box-shadow: 0 0 0 3px rgba(20,80,255,.18); }
+    dialog .error { min-height: 20px; margin-top: 6px; font-size: 13px; color: #c62828; }
+    dialog .acciones { display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px; }
+    dialog .cancelar { height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid #c9d1e3; font-weight: 700; color: var(--azul); }
+    dialog .cancelar:hover { background: #f2f8ff; }
+    dialog .ok { font-size: 15px; line-height: 1.6; }
+    [hidden] { display: none !important; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1400px) { .textos { margin-left: 150px; } }
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .textos { margin-left: 70px; }
+      .texto h2 { font-size: 40px; }
+    }
+    @media (max-width: 760px) {
+      .barra__nombre { display: none; }
+      .hero { height: 520px; }
+      .hero__arte { height: 300px; top: auto; bottom: 0; right: -120px; }
+      .textos { margin-left: 0; align-items: start; padding-top: 34px; }
+      .texto { align-self: start; max-width: 100%; padding: 0 56px; }
+      .texto h2 { font-size: 30px; }
+      .flecha { top: auto; bottom: 20px; margin: 0; width: 44px; height: 44px; }
+      .flecha--ant { left: 14px; } .flecha--sig { right: 14px; }
+      .grid { grid-template-columns: 1fr; }
+      .cuentas h2 { font-size: 26px; }
+      .pie__in { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Barra superior ===== -->
+  <header class="barra">
+    <div class="barra__in">
+      <div class="barra__marca">
+        <a class="logo" href="index.html" aria-label="BCP, volver al inicio"><svg viewBox="0 0 96 28" width="96" height="28" role="img" aria-hidden="true"><defs><clipPath id="cl"><rect x="-2" y="-2" width="20" height="8.4"/></clipPath></defs><g transform="translate(1 0)" fill="none" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"><path stroke="#ff7a00" d="M3.8 4Q5 4.4 6.2 5.8L11 12.3Q11.6 14 11 15.7L5.6 22.8Q4.6 24.2 3.4 24.4"/><path stroke="#ff7a00" clip-path="url(#cl)" d="M3.8 4Q5 4.4 6.2 5.8L11 12.3Q11.6 14 11 15.7L5.6 22.8Q4.6 24.2 3.4 24.4"/></g><g transform="translate(19 23.6) scale(0.9734 1)" fill="#ffffff" stroke="#ffffff" stroke-width="0.35" stroke-linejoin="round"><path d="M4.46533203125 -20.295654296875H12.87744140625Q16.492919921875 -20.295654296875 18.35107421875 -19.1072998046875Q20.209228515625 -17.9189453125 20.209228515625 -15.599853515625Q20.209228515625 -13.62646484375 19.0208740234375 -12.3660888671875Q17.83251953125 -11.105712890625 15.542236328125 -10.63037109375Q17.501220703125 -10.299072265625 18.6031494140625 -9.1107177734375Q19.705078125 -7.92236328125 19.705078125 -6.208251953125Q19.705078125 -3.1689453125 17.4508056640625 -1.58447265625Q15.196533203125 0.0 10.673583984375 0.0H0.5185546875ZM7.11572265625 -12.114013671875H11.3505859375Q13.871337890625 -12.114013671875 14.9300537109375 -12.776611328125Q15.98876953125 -13.439208984375 15.98876953125 -14.95166015625Q15.98876953125 -16.10400390625 15.167724609375 -16.62255859375Q14.3466796875 -17.14111328125 12.41650390625 -17.14111328125H8.080810546875ZM5.372802734375 -3.154541015625H10.097412109375Q13.10791015625 -3.154541015625 14.274658203125 -3.8819580078125Q15.44140625 -4.609375 15.44140625 -6.294677734375Q15.44140625 -7.591064453125 14.4619140625 -8.282470703125Q13.482421875 -8.973876953125 11.26416015625 -8.973876953125H6.5107421875Z"/><path d="M26.180078125 -8.253662109375Q26.180078125 -5.76171875 27.4116455078125 -4.4005126953125Q28.643212890625 -3.039306640625 30.93349609375 -3.039306640625Q34.7650390625 -3.039306640625 36.9544921875 -6.755615234375L40.224267578125 -5.0703125Q37.199365234375 0.2880859375 30.64541015625 0.2880859375Q27.894189453125 0.2880859375 25.8991943359375 -0.7490234375Q23.90419921875 -1.7861328125 22.8742919921875 -3.7091064453125Q21.844384765625 -5.632080078125 21.844384765625 -8.196044921875Q21.844384765625 -11.825927734375 23.3568359375 -14.6851806640625Q24.869287109375 -17.54443359375 27.5844970703125 -19.0712890625Q30.29970703125 -20.59814453125 33.75673828125 -20.59814453125Q37.0697265625 -20.59814453125 39.1943603515625 -19.1793212890625Q41.318994140625 -17.760498046875 42.05361328125 -14.95166015625L38.1068359375 -13.928955078125Q37.689111328125 -15.47021484375 36.507958984375 -16.36328125Q35.326806640625 -17.25634765625 33.627099609375 -17.25634765625Q30.141259765625 -17.25634765625 28.1606689453125 -14.83642578125Q26.180078125 -12.41650390625 26.180078125 -8.253662109375Z"/><path d="M53.0515625 -20.295654296875Q56.59501953125 -20.295654296875 58.5612060546875 -18.682373046875Q60.527392578125 -17.069091796875 60.527392578125 -14.217041015625Q60.527392578125 -10.97607421875 58.3163330078125 -9.060302734375Q56.1052734375 -7.14453125 52.403369140625 -7.14453125H46.97294921875L45.561328125 0.0H41.32646484375L45.258837890625 -20.295654296875ZM47.592333984375 -10.414306640625H51.75517578125Q53.987841796875 -10.414306640625 55.1041748046875 -11.249755859375Q56.2205078125 -12.085205078125 56.2205078125 -13.986572265625Q56.2205078125 -15.455810546875 55.2986328125 -16.2264404296875Q54.3767578125 -16.9970703125 52.6482421875 -16.9970703125H48.87431640625Z"/></g><g transform="translate(81.5 0)" fill="none" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"><path stroke="#ff7a00" d="M3.8 4Q5 4.4 6.2 5.8L11 12.3Q11.6 14 11 15.7L5.6 22.8Q4.6 24.2 3.4 24.4"/><path stroke="#ff7a00" clip-path="url(#cl)" d="M3.8 4Q5 4.4 6.2 5.8L11 12.3Q11.6 14 11 15.7L5.6 22.8Q4.6 24.2 3.4 24.4"/></g></svg></a>
+        <span class="barra__nombre">Cuenta de Ahorros BCP</span>
+      </div>
+      <button type="button" class="btn-borde" data-abrir="Recoger tarjeta" data-cta="Continuar">Recoger Tarjeta</button>
+    </div>
+  </header>
+
+  <!-- ===== Carrusel ===== -->
+  <section class="hero" aria-roledescription="carrusel" aria-label="Promociones">
+    <svg class="hero__arte" viewBox="-300 0 1300 450" aria-hidden="true">
+      <defs>
+        <linearGradient id="sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0501a"/><stop offset=".55" stop-color="#c9532b"/><stop offset="1" stop-color="#a34c43"/></linearGradient>
+        <radialGradient id="az" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1a63ff"/><stop offset="1" stop-color="#1a63ff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="tj" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f5fe0"/><stop offset="1" stop-color="#0a2a8a"/></linearGradient>
+        <linearGradient id="cu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#efe3d3"/></linearGradient>
+        <pattern id="pt" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#fff" opacity=".35"/></pattern>
+        <clipPath id="ct"><rect x="-165" y="-95" width="330" height="190" rx="18"/></clipPath>
+      </defs>
+      <path d="M36 0H1000V450H-244Q-10 330 196 180Q80 90 36 0Z" fill="url(#sw)"/>
+      <ellipse cx="880" cy="60" rx="380" ry="260" fill="url(#az)"/>
+      <!-- tarjeta de débito -->
+      <g transform="translate(655 140) rotate(28)">
+        <rect x="-165" y="-95" width="330" height="190" rx="18" fill="url(#tj)"/>
+        <g clip-path="url(#ct)">
+          <rect x="-165" y="-95" width="330" height="190" fill="url(#pt)"/>
+          <path d="M70 -100H170V100H-40Z" fill="#ff5a14"/>
+        </g>
+        <text x="-138" y="-52" font-family="Arial Black,Arial,sans-serif" font-size="28" font-style="italic" font-weight="900" fill="#fff">›BCP›</text>
+        <rect x="-130" y="-22" width="38" height="30" rx="5" fill="#cfd5df"/>
+        <text x="48" y="-40" font-family="Arial,sans-serif" font-size="12" font-style="italic" fill="#fff">Compras</text>
+        <path d="M98 -10q8 6 0 12M106 -14q12 8 0 20M114 -18q16 10 0 28" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <text x="46" y="62" font-family="Arial Black,Arial,sans-serif" font-size="40" font-style="italic" font-weight="900" fill="#fff">VISA</text>
+        <text x="96" y="80" font-family="Arial,sans-serif" font-size="12" font-style="italic" fill="#fff">Débito</text>
+      </g>
+      <!-- cobaya -->
+      <g>
+        <ellipse cx="360" cy="400" rx="190" ry="120" fill="url(#cu)"/>
+        <path d="M200 430Q230 330 330 330Q300 400 330 450H200Z" fill="#d97a2b"/>
+        <path d="M470 300Q520 330 520 450H440Q470 380 440 330Z" fill="#c8661f" opacity=".85"/>
+        <path d="M455 360Q520 330 520 260" stroke="#fff" stroke-width="30" stroke-linecap="round" fill="none"/>
+        <path d="M455 360Q520 330 520 260" stroke="#e6d8c4" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <ellipse cx="338" cy="275" rx="112" ry="100" fill="url(#cu)"/>
+        <path d="M232 250Q220 170 305 170Q380 172 390 215Q330 190 290 250Q270 280 232 250Z" fill="#cf6a1a"/>
+        <path d="M300 170Q330 190 350 235Q310 210 300 170Z" fill="#fff"/>
+        <ellipse cx="258" cy="195" rx="22" ry="34" fill="#c25f17" transform="rotate(-22 258 195)"/>
+        <ellipse cx="430" cy="205" rx="20" ry="32" fill="#e8a56a" transform="rotate(26 430 205)"/>
+        <circle cx="292" cy="268" r="13" fill="#1e1209"/><circle cx="297" cy="263" r="4" fill="#fff"/>
+        <ellipse cx="352" cy="300" rx="22" ry="16" fill="#f1a9a6"/>
+        <rect x="337" y="318" width="10" height="16" rx="2" fill="#fff" stroke="#d9cbb7"/><rect x="349" y="318" width="10" height="16" rx="2" fill="#fff" stroke="#d9cbb7"/>
+        <ellipse cx="270" cy="338" rx="26" ry="32" fill="#fff" stroke="#e6d8c4" stroke-width="2"/>
+        <path d="M256 322v-16M270 318v-18M284 322v-16" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+        <ellipse cx="520" cy="252" rx="20" ry="26" fill="#fff" stroke="#e6d8c4" stroke-width="2"/>
+      </g>
+    </svg>
+
+    <button type="button" class="flecha flecha--ant" id="ant" aria-label="Banner anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="flecha flecha--sig" id="sig" aria-label="Banner siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+
+    <div class="hero__in">
+      <div class="textos" id="textos" aria-live="off">
+        <div class="texto activo" role="group" aria-roledescription="slide" aria-label="1 de 3">
+          <h2>¡Ahorra y gana todos los meses!</h2>
+          <p>Abre tu cuenta gratis y participa en nuestras promociones mensuales</p>
+          <a class="btn-naranja" href="#cuentas">Ábrela aquí</a>
+        </div>
+        <div class="texto" role="group" aria-roledescription="slide" aria-label="2 de 3">
+          <h2>Tu Tarjeta de Débito BCP, sin costo</h2>
+          <p>Compra en tiendas y por internet con tu Tarjeta de Débito Visa</p>
+          <a class="btn-naranja" href="#cuentas">Pídela aquí</a>
+        </div>
+        <div class="texto" role="group" aria-roledescription="slide" aria-label="3 de 3">
+          <h2>Gana hasta S/ 1 millón con tu Cuenta Premio</h2>
+          <p>Participa en 2 sorteos anuales y 1 sorteo mensual de S/ 20,000</p>
+          <a class="btn-naranja" href="#cuentas">Conoce más</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="controles">
+    <div class="puntos" id="puntos">
+      <button type="button" class="punto activo" aria-label="Ir al banner 1"></button>
+      <button type="button" class="punto" aria-label="Ir al banner 2"></button>
+      <button type="button" class="punto" aria-label="Ir al banner 3"></button>
+    </div>
+    <button type="button" class="pausa" id="pausa" aria-pressed="false" aria-label="Pausar o reproducir carrusel">
+      <svg class="i-pausa" viewBox="0 0 16 16"><rect x="3" y="2" width="3.500" height="12" rx="1"/><rect x="9.500" y="2" width="3.500" height="12" rx="1"/></svg>
+      <svg class="i-play" viewBox="0 0 16 16"><path d="M4 2.500v11l9-5.500z"/></svg>
+    </button>
+  </div>
+
+  <!-- ===== Tipos de cuenta ===== -->
+  <main class="cuentas" id="cuentas">
+    <h2>¿Qué tipo de cuenta necesitas?</h2>
+    <div class="grid">
+      <article class="cuenta">
+        <h3>Cuenta Digital</h3>
+        <p>Operaciones sin costo en Banca por Internet, App Banca Móvil BCP y Cajeros BCP.</p>
+        <div class="cuenta__pie">
+          <div><small>Costo de mantenimiento</small><strong>Sin costo</strong></div>
+          <button type="button" class="btn-abrir" data-abrir="Cuenta Digital" data-cta="Abrir cuenta">Abrir Cuenta</button>
+        </div>
+      </article>
+      <article class="cuenta">
+        <h3>Cuenta Sueldo</h3>
+        <p>Solo para <b>trabajadores dependientes</b> que deseen recibir su sueldo con nosotros.</p>
+        <div class="cuenta__pie">
+          <div><small>Costo de mantenimiento</small><strong>Sin costo</strong></div>
+          <button type="button" class="btn-abrir" data-abrir="Cuenta Sueldo" data-cta="Abrir cuenta">Abrir Cuenta</button>
+        </div>
+      </article>
+      <article class="cuenta">
+        <h3>Cuenta Premio</h3>
+        <p>Ahorra y participa en 2 sorteos anuales de S/ 1 millón y 1 sorteo mensual de S/ 20,000.</p>
+        <div class="cuenta__pie">
+          <div><small>Costo de mantenimiento</small><strong>S/ 10.00 o $ 3.77</strong></div>
+          <button type="button" class="btn-abrir" data-abrir="Cuenta Premio" data-cta="Abrir cuenta">Abrir Cuenta</button>
+        </div>
+      </article>
+      <article class="cuenta">
+        <h3>Cuenta Ilimitada</h3>
+        <p>Operaciones ilimitadas sin costo en todos los canales a nivel nacional.</p>
+        <div class="cuenta__pie">
+          <div><small>Costo de mantenimiento</small><strong>S/12.00 o $ 4.80 al mes</strong></div>
+          <button type="button" class="btn-abrir" data-abrir="Cuenta Ilimitada" data-cta="Abrir cuenta">Abrir Cuenta</button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="pie__in">
+      <p>© 2026 BCP | Todos los derechos reservados. Sede Central, Centenario 156, La Molina 15026, Lima, Perú. BANCO DE CREDITO DEL PERU S.A - RUC 20100047218</p>
+      <p><a href="index.html">Volver al inicio</a></p>
+    </div>
+  </footer>
+
+  <!-- ===== Ventana: abrir cuenta ===== -->
+  <dialog id="dlg" aria-labelledby="dlg-titulo">
+    <form id="dlg-form" novalidate>
+      <h3 id="dlg-titulo">Abre tu cuenta</h3>
+      <p class="sub">Solo necesitas tu DNI.</p>
+      <label for="dni">Número de DNI</label>
+      <input id="dni" inputmode="numeric" maxlength="8" placeholder="8 dígitos" autocomplete="off">
+      <p class="error" id="dlg-error" role="alert"></p>
+      <div class="acciones">
+        <button type="button" class="cancelar" id="dlg-cerrar">Cerrar</button>
+        <button type="submit" class="btn-naranja" id="dlg-cta">Continuar</button>
+      </div>
+    </form>
+    <div class="ok" id="dlg-ok" hidden>
+      <h3>¡Listo!</h3>
+      <p id="dlg-ok-txt"></p>
+      <div class="acciones"><button type="button" class="btn-naranja" id="dlg-ok-cerrar">Entendido</button></div>
+    </div>
+  </dialog>
+
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+
+    /* ---------- Carrusel ---------- */
+    var textos = document.querySelectorAll('#textos .texto');
+    var puntos = document.querySelectorAll('#puntos .punto');
+    var i = 0, pausado = false, timer;
+
+    function ir(n) {
+      i = (n + textos.length) % textos.length;
+      textos.forEach(function (t, k) { t.classList.toggle('activo', k === i); });
+      puntos.forEach(function (p, k) { p.classList.toggle('activo', k === i); });
+    }
+    function iniciar() { clearInterval(timer); if (!pausado) timer = setInterval(function () { ir(i + 1); }, 5000); }
+
+    $('ant').addEventListener('click', function () { ir(i - 1); iniciar(); });
+    $('sig').addEventListener('click', function () { ir(i + 1); iniciar(); });
+    puntos.forEach(function (p, k) { p.addEventListener('click', function () { ir(k); iniciar(); }); });
+    $('pausa').addEventListener('click', function () {
+      pausado = !pausado; this.setAttribute('aria-pressed', String(pausado)); iniciar();
+    });
+    iniciar();
+
+    /* ---------- Ventana para abrir cuenta ---------- */
+    var dlg = $('dlg'), form = $('dlg-form'), dni = $('dni'), error = $('dlg-error'), nombre = '';
+
+    function abrir(titulo, cta) {
+      nombre = titulo;
+      $('dlg-titulo').textContent = /^Cuenta/.test(titulo) ? 'Abre tu ' + titulo : titulo;
+      $('dlg-cta').textContent = cta;
+      form.hidden = false; $('dlg-ok').hidden = true;
+      dni.value = ''; error.textContent = '';
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      dni.focus();
+    }
+    function cerrar() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-abrir]');
+      if (b) abrir(b.getAttribute('data-abrir'), b.getAttribute('data-cta'));
+    });
+    $('dlg-cerrar').addEventListener('click', cerrar);
+    $('dlg-ok-cerrar').addEventListener('click', cerrar);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) cerrar(); });
+    dni.addEventListener('input', function () { dni.value = dni.value.replace(/\D/g, ''); error.textContent = ''; });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!/^\d{8}$/.test(dni.value)) { error.textContent = 'Ingresa un DNI de 8 dígitos.'; dni.focus(); return; }
+      form.hidden = true; $('dlg-ok').hidden = false;
+      $('dlg-ok-txt').textContent = 'Recibimos tu solicitud de "' + nombre + '" con el DNI ' + dni.value + '. (Esto es una demostración: aquí conectarías tu sistema real.)';
+    });
+  })();
+  </script>
+</body>
+</html>

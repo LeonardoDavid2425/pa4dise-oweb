@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="IMAGEN/favicon.jpeg">
+<title>Tarjetas y Beneficios | BCP</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#002a8d;--orange:#ff7800;--sky:#f3f7fd;--text:#4a5578}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Nunito Sans",Arial,sans-serif;color:var(--text);background:#fff;padding-bottom:60px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1220px;margin:0 auto;padding:0 20px}
+
+.promo{background:linear-gradient(90deg,#0036b3 0%,#0a3bb0 45%,#7a1fa2 80%,#d3157d 100%);color:#fff;height:46px;position:relative;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15.5px;gap:10px}
+.promo button{position:absolute;right:20px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+
+.top{background:var(--sky);font-size:13px;font-weight:600;color:var(--blue)}
+.top .wrap{display:flex;justify-content:space-between;height:32px;align-items:center}
+.top nav a{margin-right:40px;padding:7px 0}
+.top nav a.on,.top .lang a.on{border-bottom:2px solid var(--orange)}
+
+header{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+header .wrap{display:flex;align-items:center;height:64px;gap:28px}
+.logo{font-weight:800;font-style:italic;font-size:30px;color:var(--blue);letter-spacing:-1px}
+.logo b{color:var(--orange)}
+.menu{display:flex;gap:26px;font-size:14.5px;font-weight:600;color:var(--blue)}
+.menu a:after{content:"";display:inline-block;width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-3px);margin-left:8px}
+.actions{margin-left:auto;display:flex;gap:12px}
+.btn{border-radius:30px;font-size:14px;font-weight:700;padding:10px 20px;border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+.btn.search{border-color:#4b3fc9;color:var(--blue);background:#fff}
+.btn.ghost{border-color:#aab3cc;color:#555f7d;background:#fff;font-weight:600}
+.btn.cta{background:var(--orange);color:#fff}
+
+main{max-width:760px;margin:0 auto;padding:62px 20px 0;text-align:center}
+h1{font-size:25px;font-weight:600;color:var(--blue);margin-bottom:36px}
+.tabs{display:inline-flex;gap:8px;margin-bottom:34px}
+.tab{border:0;border-radius:20px;padding:9px 16px;font:inherit;font-size:14.5px;font-weight:600;background:#eef0f4;color:#5a6277;cursor:pointer}
+.tab[aria-selected=true]{background:#d8e8fd;color:#0b5bd3}
+.filters{display:flex;align-items:center;gap:22px;font-size:14.5px;margin-bottom:50px;padding-left:5px}
+.filters .lbl{color:#6a7184}
+.filters label{display:flex;align-items:center;gap:8px;cursor:pointer;color:#555d70}
+.filters input{appearance:none;width:20px;height:20px;border-radius:4px;border:1.5px solid #b9bfcc;background:#fff;cursor:pointer}
+.filters input:checked{background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.8' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/17px no-repeat;border-color:var(--orange)}
+
+.grid{display:grid;grid-template-columns:repeat(5,132px);gap:20px 20px;justify-content:center}
+.card{height:158px;border:1px solid #e1e5ee;border-radius:8px;background:#fff;display:flex;flex-direction:column;align-items:center;padding:41px 8px 0;font-size:12px;font-weight:600;color:#3a4260;line-height:1.2;cursor:pointer;font-family:inherit;transition:box-shadow .15s}
+.card:hover{box-shadow:0 4px 14px rgba(0,42,141,.15)}
+.plastic{width:72px;height:46px;border-radius:4px;position:relative;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.plastic i{position:absolute;left:4px;top:3px;font-size:5px;font-weight:800;font-style:italic;color:#fff}
+.plastic u{position:absolute;left:5px;top:16px;width:9px;height:7px;border-radius:1px;background:#d9c07a}
+.plastic em{position:absolute;right:4px;bottom:3px;font-size:6px;font-weight:800;font-style:italic;color:#fff}
+.plastic:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 120%,rgba(255,255,255,.35),transparent 60%)}
+.t-clasica{background:linear-gradient(135deg,#0a4fb5,#1a8de0)}
+.t-oro{background:linear-gradient(135deg,#8a6a2c,#d8b25a)}
+.t-platinum{background:linear-gradient(135deg,#8d9096,#cfd2d6)}
+.t-black{background:linear-gradient(135deg,#050505,#1d2a3a)}
+.t-signature{background:linear-gradient(135deg,#0a0a0a,#2b2b2b)}
+.t-infinite{background:linear-gradient(135deg,#0a0f3a,#5a2dd6 55%,#ff6ab0)}
+.t-sapphire{background:linear-gradient(135deg,#0a1650,#2a3fa8)}
+.t-iridium{background:linear-gradient(135deg,#101010,#5a1a3a 55%,#1a6a5a)}
+.t-debito{background:linear-gradient(135deg,#0a3aa0,#4a7be0)}
+.empty{grid-column:1/-1;padding:40px;color:#6a7184}
+
+.fab{position:fixed;bottom:44px;width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.fab.set{left:8px;background:#888d96}
+.fab.chat{display:none}
+:focus-visible{outline:3px solid #4b3fc9;outline-offset:2px}
+@media(max-width:900px){.menu,.btn.ghost,.top nav a:not(.on){display:none}.grid{grid-template-columns:repeat(3,132px)}h1{font-size:21px}.promo{font-size:13px;padding-right:40px}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,132px)}.btn.search{display:none}.filters{justify-content:center}}
+</style>
+</head>
+<body>
+
+<div class="promo" id="promo">
+  <span>💳</span><a href="#">Descubre si tienes una tarjeta preaprobada 👈</a><span>→</span>
+  <button aria-label="Cerrar aviso" onclick="document.getElementById('promo').remove()">×</button>
+</div>
+
+<div class="top"><div class="wrap">
+  <nav><a class="on" href="#">Personas</a><a href="#">PyMES</a><a href="#">Empresas</a></nav>
+  <div class="lang"><a class="on" href="#">Español</a> / <a href="#">Quechua</a></div>
+</div></div>
+
+<header><div class="wrap">
+  <a class="logo" href="#">›BCP<b>›</b></a>
+  <nav class="menu"><a href="#">Productos</a><a href="#">Soluciones Digitales</a><a href="#">Beneficios</a><a href="#">Ayuda y Educación</a></nav>
+  <div class="actions">
+    <button class="btn search">✦ Buscar</button>
+    <button class="btn ghost">🔒 Banca por Internet</button>
+    <button class="btn cta">▭ Adquiere tu tarjeta</button>
+  </div>
+</div></header>
+
+<main>
+  <h1>Selecciona una tarjeta y conoce sus beneficios, promociones y descuentos</h1>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tc" aria-selected="true">Tarjetas de Crédito</button>
+    <button class="tab" role="tab" id="td" aria-selected="false">Tarjetas de Débito</button>
+  </div>
+  <div class="filters" id="filters">
+    <span class="lbl">Tipo:</span>
+    <label><input type="checkbox" value="AMEX" checked> AMEX</label>
+    <label><input type="checkbox" value="VISA" checked> VISA</label>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<button class="fab set" aria-label="Configuración de cookies"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M19.4 13a7.9 7.9 0 000-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 00-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.9 7.9 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z"/></svg></button>
+
+<script>
+const credito=[
+ ['AMEX Clásica LATAM Pass','clasica'],['AMEX Oro LATAM Pass','oro'],['AMEX Platinum LATAM Pass','platinum'],['AMEX Black LATAM Pass','black'],
+ ['Visa Clásica Qore','clasica'],['Visa Oro Qore','oro'],['Visa Platinum Qore','platinum'],['Visa Signature Qore','signature'],['Visa Infinite Qore','infinite'],
+ ['Visa Clásica LATAM Pass','clasica'],['Visa Oro LATAM Pass','oro'],['Visa Platinum LATAM Pass','platinum'],['Visa Signature LATAM Pass','signature'],
+ ['Visa Infinite Sapphire LATAM Pass','sapphire'],['Visa Infinite Iridium LATAM Pass','iridium']
+];
+// Débito: nombres de ejemplo
+const debito=[['Visa Débito Clásica','debito'],['Visa Débito Platinum','platinum'],['Visa Débito Oro','oro']];
+
+const grid=document.getElementById('grid'),filters=document.getElementById('filters');
+const tc=document.getElementById('tc'),td=document.getElementById('td');
+let modo='credito';
+
+function render(){
+  const marcas=[...filters.querySelectorAll('input:checked')].map(i=>i.value);
+  const lista=(modo==='credito'?credito:debito).filter(([n])=>modo==='debito'||marcas.includes(n.startsWith('AMEX')?'AMEX':'VISA'));
+  grid.innerHTML=lista.length?lista.map(([n,t])=>{
+    const red=n.startsWith('AMEX')?'AMEX':'VISA';
+    return `<button class="card"><span class="plastic t-${t}"><i>›BCP›</i><u></u><em>${red}</em></span>${n}</button>`;
+  }).join(''):'<p class="empty">Selecciona al menos un tipo de tarjeta.</p>';
+}
+function setModo(m){
+  modo=m;tc.setAttribute('aria-selected',m==='credito');td.setAttribute('aria-selected',m==='debito');
+  filters.style.display=m==='credito'?'flex':'none';render();
+}
+tc.onclick=()=>setModo('credito');td.onclick=()=>setModo('debito');
+filters.addEventListener('change',render);
+render();
+</script>
+</body>
+</html>

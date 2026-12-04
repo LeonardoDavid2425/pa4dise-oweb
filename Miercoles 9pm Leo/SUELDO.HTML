@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="IMAGEN/favicon.jpeg">
+<title>Adelanto de Sueldo | BCP</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#002a8d;--orange:#ff7800;--lila:#f1e4fd;--sky:#f3f7fd;--text:#2b3a67;--max:1220px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Nunito Sans",Arial,sans-serif;color:var(--text);background:#fff}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+/* Barra superior */
+.top{background:var(--sky);font-size:13px;font-weight:600;color:var(--blue)}
+.top .wrap{display:flex;justify-content:space-between;height:30px;align-items:center}
+.top nav a{margin-right:40px;padding:6px 0}
+.top nav a.on{border-bottom:2px solid var(--orange)}
+.top .lang a.on{border-bottom:2px solid var(--orange);padding-bottom:6px}
+
+/* Cabecera */
+header{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08);position:relative;z-index:5}
+header .wrap{display:flex;align-items:center;height:64px;gap:28px}
+.logo{font-weight:800;font-style:italic;font-size:30px;color:var(--blue);letter-spacing:-1px;display:flex;align-items:center}
+.logo b{color:var(--orange)}
+.menu{display:flex;gap:26px;font-size:14.5px;font-weight:600;color:var(--blue)}
+.menu a:after{content:"";display:inline-block;width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-3px);margin-left:8px}
+.actions{margin-left:auto;display:flex;gap:12px}
+.btn{border-radius:30px;font-size:14px;font-weight:700;padding:10px 20px;border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+.btn.search{border-color:#4b3fc9;color:var(--blue);background:#fff}
+.btn.ghost{border-color:#aab3cc;color:#555f7d;background:#fff;font-weight:600}
+.btn.cta{background:var(--orange);color:#fff}
+
+/* Hero */
+.hero{background:var(--lila);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;min-height:344px;align-items:center}
+.eyebrow{font-size:10px;font-weight:700;color:var(--blue);margin-bottom:2px}
+h1{font-size:48px;line-height:1.1;color:var(--blue);font-weight:700;margin-bottom:22px}
+.row{display:flex;align-items:center;gap:22px}
+.qr{background:#fff;padding:8px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.qr svg{display:block;width:82px;height:82px}
+.row p{font-size:13.5px;font-weight:600;color:var(--blue);width:150px;line-height:1.45}
+.sep{width:2px;height:60px;background:var(--blue)}
+.chars{display:flex;align-items:center;gap:14px;background:none;border:0;font:inherit;cursor:pointer;color:var(--blue)}
+.chars i{width:48px;height:48px;border-radius:50%;border:1.5px solid #6c78c4;display:grid;place-items:center;font-style:normal;font-size:26px;font-weight:300;transition:transform .2s}
+.chars span{font-size:16px;font-weight:600;text-decoration:underline}
+.chars[aria-expanded=true] i{transform:rotate(45deg)}
+.detail{display:none;margin-top:18px;max-width:430px;background:#fff;border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.55}
+.detail.open{display:block}
+.detail li{margin-left:18px;margin-bottom:4px}
+
+/* Ilustración */
+.art{position:relative;height:344px}
+.blob{position:absolute;right:30px;top:0;width:430px;height:420px;background:linear-gradient(160deg,var(--orange) 20%,#c2402b 70%,#8a2f45);border-radius:55% 45% 20% 60%/40% 55% 45% 60%;transform:rotate(8deg)}
+.navy{position:absolute;left:30px;bottom:-60px;width:210px;height:210px;background:var(--blue);border-radius:50%}
+.art svg{position:absolute;left:50%;bottom:0;transform:translateX(-46%);width:400px;height:340px}
+
+/* Beneficios */
+.ben{padding:58px 0 90px;text-align:center}
+.ben h2{font-size:32px;color:var(--blue);font-weight:700;margin-bottom:46px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.item .ic{width:72px;height:72px;border-radius:50%;background:#e8f0fc;margin:0 auto 26px;display:grid;place-items:center}
+.item h3{font-size:18px;color:var(--blue);font-weight:700;margin-bottom:12px}
+.item p{font-size:15.5px;line-height:1.55;max-width:250px;margin:0 auto}
+
+/* Flotantes */
+.fab{position:fixed;bottom:48px;width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.fab.set{left:8px;background:#888d96}
+.fab.chat{right:12px;background:var(--orange)}
+
+:focus-visible{outline:3px solid #4b3fc9;outline-offset:2px}
+@media(max-width:900px){
+  .menu,.btn.ghost,.top nav a:not(.on){display:none}
+  .hero .wrap{grid-template-columns:1fr;padding-bottom:0}
+  .hero .wrap>div:first-child{padding:36px 0}
+  .art{height:260px}.art svg{width:300px;height:260px}.blob{width:300px;height:320px}
+  h1{font-size:38px}
+  .grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.row{flex-wrap:wrap}.sep{display:none}.btn.search{display:none}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <nav><a class="on" href="#">Personas</a><a href="#">PyMES</a><a href="#">Empresas</a></nav>
+  <div class="lang"><a class="on" href="#">Español</a> / <a href="#">Quechua</a></div>
+</div></div>
+
+<header><div class="wrap">
+  <a class="logo" href="#">›BCP<b>›</b></a>
+  <nav class="menu">
+    <a href="#">Productos</a><a href="#">Soluciones Digitales</a><a href="#">Beneficios</a><a href="#">Ayuda y Educación</a>
+  </nav>
+  <div class="actions">
+    <button class="btn search">✦ Buscar</button>
+    <button class="btn ghost">Abrir cuenta</button>
+    <button class="btn cta">🔒 Banca por Internet</button>
+  </div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">PRÉSTAMO PERSONAL</div>
+    <h1>Adelanto de Sueldo</h1>
+    <div class="row">
+      <div class="qr"><svg id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges" role="img" aria-label="Código QR"></svg></div>
+      <p>Escanea el código con tu celular y solicita tu Adelanto</p>
+      <div class="sep"></div>
+      <button class="chars" aria-expanded="false" aria-controls="det"><i>+</i><span>Características</span></button>
+    </div>
+    <ul class="detail" id="det">
+      <li>Montos desde S/ 50 hasta S/ 2,500.</li>
+      <li>Solicítalo desde el App Banca Móvil o Banca por Internet.</li>
+      <li>Pagas una comisión única por operación, sin intereses.</li>
+      <li>Se debita automáticamente de tu próxima remuneración.</li>
+    </ul>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="blob"></div><div class="navy"></div>
+    <svg viewBox="0 0 400 340">
+      <path d="M95 340c0-95 30-150 110-160 80 10 112 70 112 160z" fill="#f7a233"/>
+      <circle cx="205" cy="105" r="62" fill="#4a2a1d"/>
+      <ellipse cx="205" cy="125" rx="40" ry="48" fill="#c98b6b"/>
+      <rect x="168" y="108" width="74" height="22" rx="10" fill="#ff5a4d" opacity=".85"/>
+      <ellipse cx="205" cy="152" rx="14" ry="9" fill="#a8352e"/>
+      <g transform="rotate(-28 90 215)"><rect x="55" y="170" width="52" height="92" rx="9" fill="#2d6bf0"/><rect x="61" y="178" width="40" height="72" rx="5" fill="#5b92ff"/></g>
+      <g transform="rotate(20 320 220)">
+        <rect x="270" y="160" width="44" height="86" rx="5" fill="#7fc3c0"/><rect x="282" y="156" width="44" height="86" rx="5" fill="#8ccfc9"/>
+        <rect x="294" y="152" width="44" height="86" rx="5" fill="#9bd8d1"/><rect x="306" y="148" width="44" height="86" rx="5" fill="#a9e0d8"/>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="ben"><div class="wrap">
+  <h2>Beneficios de tu cita virtual</h2>
+  <div class="grid">
+    <div class="item"><div class="ic"><svg width="36" height="36" viewBox="0 0 36 36"><rect x="12" y="3" width="15" height="28" rx="3" fill="#fff" stroke="#2d6bf0" stroke-width="2"/><rect x="15" y="12" width="9" height="6" fill="#2d6bf0"/><path d="M4 28c4-8 8-8 10-4" stroke="#9b8cf2" stroke-width="5" stroke-linecap="round" fill="none"/></svg></div>
+      <h3>Al instante</h3><p>En 3 simples pasos desde el App Banca Móvil o Banca por Internet.</p></div>
+    <div class="item"><div class="ic"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="20" cy="7" r="4" fill="#ffb938"/><path d="M10 34V20c0-4 5-4 6 0l1-8c1-3 5-2 4 2l-1 8 6-2c3-1 4 3 1 5l-8 5v4z" fill="#f7b6c9"/></svg></div>
+      <h3>Adelanta lo que necesitas</h3><p>Desde S/ 50 hasta S/ 2,500, tú eliges el monto.</p></div>
+    <div class="item"><div class="ic"><svg width="36" height="36" viewBox="0 0 36 36"><rect x="4" y="14" width="22" height="18" fill="#fff" stroke="#2d6bf0" stroke-width="2"/><path d="M16 22l12-14 4 3-12 14z" fill="#ffc15e"/><path d="M26 6l4-3 3 3-4 3z" fill="#8a7bf0"/></svg></div>
+      <h3>Comisión única</h3><p>Olvídate de los intereses y paga una comisión única por operación.</p></div>
+    <div class="item"><div class="ic"><svg width="36" height="36" viewBox="0 0 36 36"><rect x="9" y="2" width="18" height="30" rx="3" fill="#fff" stroke="#2d6bf0" stroke-width="2"/><path d="M14 16l3 3 6-7" stroke="#ff7800" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M20 34c2-6 6-8 9-6" stroke="#f7b6c9" stroke-width="5" stroke-linecap="round" fill="none"/></svg></div>
+      <h3>Sin complicaciones</h3><p>Se debita automáticamente de tu próxima remuneración. Olvídate de la fecha de pago.</p></div>
+  </div>
+</div></section>
+
+<button class="fab set" aria-label="Configuración de cookies"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M19.4 13a7.9 7.9 0 000-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 00-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.9 7.9 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z"/></svg></button>
+<button class="fab chat" aria-label="Abrir chat"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h12a2 2 0 012 2v7a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V6a2 2 0 012-2zm16 5h1a1 1 0 011 1v8l-3-2h-6v-2h5a2 2 0 002-2z"/></svg></button>
+
+<script>
+// Botón Características
+const b=document.querySelector('.chars'),d=document.getElementById('det');
+b.addEventListener('click',()=>{const o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+
+// QR decorativo (patrón de ejemplo, no escaneable)
+const s=document.getElementById('qr');let h='',n=25,seed=7;
+const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+const finder=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#000"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#000"/>`;
+const inF=(i,j)=>(i<8&&j<8)||(i>n-9&&j<8)||(i<8&&j>n-9);
+for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(!inF(i,j)&&r()>.52)h+=`<rect x="${i}" y="${j}" width="1" height="1"/>`;
+s.innerHTML=h+finder(0,0)+finder(n-7,0)+finder(0,n-7);
+</script>
+</body>
+</html>

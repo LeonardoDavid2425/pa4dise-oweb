@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="IMAGEN/favicon.jpeg">
+<title>Empresas: Soluciones Financieras y Canales Digitales | BCP</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Flexo", "Segoe UI", Arial, sans-serif; color: #202E44; background: #fff; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  .caja { max-width: 1208px; margin: 0 auto; }
+  .demi { font-family: "Flexo-Demi", "Segoe UI Semibold", "Segoe UI", Arial, sans-serif; font-weight: 600; }
+
+  /* ---------- Cintillo ---------- */
+  .cintillo {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    height: 44px; color: #fff; font-size: 16px;
+    background: linear-gradient(90deg, #0030B3 53.1%, #D3017F 95.3%, #FC4439 100%);
+  }
+  .cintillo .x { position: absolute; right: 20px; top: 6px; font-size: 24px; line-height: 30px; }
+
+  /* ---------- Barra superior ---------- */
+  .top { background: #f2f8ff; height: 32px; font-size: 14px; }
+  .top .caja { display: flex; justify-content: space-between; height: 100%; }
+  .top nav { display: flex; gap: 46px; }
+  .top a { display: flex; align-items: center; border-bottom: 2px solid transparent; }
+  .top a.act { border-color: #ff7800; }
+
+  /* ---------- Menú ---------- */
+  .menu { height: 63px; background: #fff; }
+  .menu .caja { display: flex; align-items: center; height: 100%; }
+  .menu svg.logo { width: 92px; height: 24px; margin-right: 26px; }
+  .menu nav { display: flex; gap: 30px; margin-right: auto; font-size: 16px; }
+  .menu nav a::after {
+    content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 2px 3px 9px;
+    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg);
+  }
+  .botones { display: flex; gap: 16px; font-size: 14px; }
+  .btn { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 20px; white-space: nowrap; }
+  .b-buscar { border: 2px solid transparent; color: #4a5568;
+    background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #2f4be8, #6b3fd1, #d0017f) border-box; }
+  .b-prestamo { border: 1px solid #a3acba; color: #4a5568; }
+  .b-banca { background: #ff7800; color: #fff; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; height: 440px; background: #d9ebfd; }
+  .hero .caja { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .hero h1 { font-size: 48px; line-height: 56px; font-weight: 600; color: #002A8D; }
+  .hero p { margin: 6px 0 22px; font-size: 20px; line-height: 28px; color: #002A8D; }
+  .naranja {
+    display: inline-flex; align-items: center; align-self: flex-start;
+    height: 48px; padding: 0 24px; border-radius: 24px;
+    background: #ff7800; color: #fff; font-size: 16px;
+  }
+  .hero .naranja:hover, .envio:hover { background: #e86d00; }
+  .hero .blob-o { position: absolute; top: -40px; width: 350px; height: 520px; background: linear-gradient(160deg, #ff5a00, #ff3d00); border-radius: 60% 40% 45% 55% / 40% 50% 50% 60%; }
+  .hero .blob-a { position: absolute; top: 310px; width: 220px; height: 220px; border-radius: 50%; background: linear-gradient(135deg, #0a2a8a, #2f3fa0); }
+  
+  .puntos { position: absolute; left: 578px; bottom: 28px; display: flex; gap: 10px; padding: 6px 10px; border-radius: 999px; background: #9aa7b8; }
+  .puntos i { width: 9px; height: 9px; border-radius: 50%; background: #d6dde6; }
+  .puntos i:first-child { background: #1a5cff; }
+  .pausa { position: absolute; right: 0; bottom: 28px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #8a93a0; color: #fff; font-size: 16px; }
+
+  .hero h1 { max-width: 600px; }
+  .hero { position: relative; }
+  .hero > span { position: absolute; z-index: 0; }
+  .hero .caja { z-index: 1; }
+  .hero .laptop { left: calc(50% - 604px + 790px); top: 130px; font-size: 300px; line-height: 1; }
+  .hero .celu { left: calc(50% - 604px + 740px); top: 190px; font-size: 130px; line-height: 1; }
+  .hero > .blob-o, .hero > .blob-a { left: calc(50% - 604px + 808px); }
+  .hero > .blob-a { left: calc(50% - 604px + 636px); }
+  .cubo {
+    display: grid; place-items: center; width: 66px; height: 66px; border-radius: 14px;
+    background: #fff; color: #002A8D; font-size: 11px; line-height: 12px; text-align: center;
+    box-shadow: 0 3px 8px rgba(30, 50, 110, .3);
+  }
+  .cubo i { font-style: italic; }
+  .c1 { left: calc(50% - 604px + 837px); top: 36px; transform: rotate(-25deg); }
+  .c2 { left: calc(50% - 604px + 987px); top: 41px; transform: rotate(25deg); width: 68px; height: 82px; }
+  .c3 { left: calc(50% - 604px + 699px); top: 91px; transform: rotate(-30deg); }
+  .c4 { left: calc(50% - 604px + 637px); top: 216px; transform: rotate(-22deg); }
+  .c5 { left: calc(50% - 604px + 1037px); top: 181px; transform: rotate(-12deg); width: 74px; height: 72px; }
+
+  /* ---------- ¿Qué necesitas hacer hoy? ---------- */
+  .hoy { padding: 76px 0 60px; background: linear-gradient(180deg, #fff 0%, #f4f7fc 100%); }
+  .hoy .caja { display: grid; grid-template-columns: 1fr 605px; align-items: start; }
+  .hoy h2 { margin-bottom: 39px; font-size: 32px; line-height: 40px; font-weight: 600; color: #002A8D; }
+  .rejilla { display: grid; grid-template-columns: repeat(4, 80px); column-gap: 56px; row-gap: 22px; }
+  .acceso { position: relative; display: block; width: 80px; text-align: center; font-size: 14px; line-height: 20px; }
+  .icono {
+    position: relative; display: grid; place-items: center; width: 80px; height: 80px; margin-bottom: 16px;
+    border-radius: 12px; background: #fff; font-size: 30px; box-shadow: 0 2px 7px rgba(30, 50, 110, .22);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .acceso:hover .icono { transform: translateY(-3px); box-shadow: 0 8px 16px rgba(30, 50, 110, .25); }
+  .icono.redondo { border-radius: 50%; }
+  .acceso span.t { display: block; width: 104px; margin-left: -12px; }
+  .online {
+    position: absolute; top: -6px; right: -4px; padding: 2px 8px; border-radius: 4px;
+    background: #1450ff; color: #fff; font-size: 12px; line-height: 14px;
+  }
+
+  /* Tarjeta Mi Espacio BCP */
+  .tarjeta { position: relative; padding: 42px 43px 30px; border-radius: 24px; background: #fff; box-shadow: 0 4px 14px rgba(40, 70, 140, .2); }
+  .tarjeta .tag { position: absolute; top: 8px; left: -4px; padding: 4px 8px; border-radius: 4px; background: #1450ff; color: #fff; font-size: 14px; line-height: 16px; }
+  .tarjeta h3 { max-width: 340px; margin-bottom: 14px; font-size: 32px; line-height: 40px; font-weight: 600; color: #002A8D; }
+  .tarjeta ul { list-style: none; margin-bottom: 26px; font-size: 14px; }
+  .tarjeta li { display: flex; align-items: center; gap: 6px; margin-bottom: 9px; line-height: 20px; }
+  .tarjeta li::before { content: "\2713"; display: grid; place-items: center; width: 14px; height: 14px; border: 1.5px solid #1450ff; border-radius: 50%; color: #1450ff; font-size: 9px; }
+  .ilus { position: absolute; top: -14px; right: 20px; width: 200px; height: 200px; pointer-events: none; }
+  .ilus .e { position: absolute; left: 18px; top: 44px; font-size: 118px; line-height: 1; }
+  .ilus .c { position: absolute; right: -10px; top: 0; font-size: 70px; transform: rotate(-20deg); filter: grayscale(1) brightness(.4); }
+  .ilus .d { position: absolute; right: 0; top: 116px; font-size: 60px; }
+  .form { display: flex; align-items: center; gap: 11px; }
+  .campo { display: flex; width: 338px; height: 50px; border: 1px solid #31456d; border-radius: 8px; overflow: hidden; }
+  .campo select { width: 84px; padding: 0 8px 0 14px; border: 0; border-right: 1px solid #c9d1e3; background: #fff; font: inherit; font-weight: 700; color: #1d2f6f; }
+  .campo input { flex: 1; min-width: 0; padding: 0 16px; border: 0; outline: none; font: inherit; font-size: 16px; }
+  .envio { height: 40px; padding: 0 22px; border: 0; border-radius: 20px; background: #ff7800; color: #fff; font-size: 16px; cursor: pointer; }
+  .legal { max-width: 520px; margin-top: 30px; font-size: 10.5px; line-height: 16px; color: #5b6c94; }
+
+  /* Botones flotantes */
+  .flot { position: fixed; bottom: 10px; z-index: 5; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: #fff; font-size: 28px; box-shadow: 0 3px 10px rgba(0, 0, 0, .25); }
+  .flot.g { left: 12px; background: #8a93a0; }
+  .flot.c { right: 14px; background: #ff7800; }
+
+  /* ---------- Pantallas chicas ---------- */
+  @media (max-width: 1000px) {
+    .menu nav { display: none; }
+    .botones { margin-left: auto; }
+    .top, .menu .caja, .hero .caja, .hoy { padding-left: 16px; padding-right: 16px; }
+    .hero h1 { font-size: 34px; line-height: 40px; }
+    .hero > span, .puntos { display: none; }
+    .hoy .caja { grid-template-columns: 1fr; row-gap: 40px; }
+    .rejilla { grid-template-columns: repeat(4, 1fr); column-gap: 10px; }
+    .acceso, .icono { width: 100%; }
+    .ilus { display: none; }
+    .form { flex-wrap: wrap; }
+    .campo { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Cintillo -->
+  <div class="cintillo demi">
+    <span>💳 Descubre si tienes una tarjeta preaprobada 👈 →</span>
+    <span class="x">×</span>
+  </div>
+
+  <!-- Barra superior -->
+  <div class="top">
+    <div class="caja">
+      <nav>
+        <a href="#">Personas</a>
+        <a href="#">PyMES</a>
+        <a class="act" href="#">Empresas</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:4px">
+        <a class="act" href="#">Español</a> / <a href="#">Quechua</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menú principal -->
+  <header class="menu">
+    <div class="caja">
+      <a href="#" aria-label="BCP"><svg class="logo" width="92" height="24" viewBox="0 0 92 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M22.8931 18.5706C22.8931 18.5706 22.7182 19.3898 23.4834 19.4576C23.8703 19.4698 24.2816 19.4698 24.7139 19.4698C27.4727 19.4698 29.9964 18.4677 30.053 16.0061C30.105 13.8244 28.1409 13.1668 25.7742 13.1668H24.1042L22.8931 18.5706ZM35.4095 16.1264C35.4095 19.3913 32.6364 23.6987 23.0455 23.1686C21.9215 23.1059 21.2308 23.0141 20.2169 22.7679C16.6043 21.8891 17.8751 17.676 17.8751 17.676L21.5509 1.37271C23.5736 1.04699 25.842 0.849202 28.172 0.849202C33.3016 0.849202 36.7006 2.6583 36.7006 6.04406C36.7006 9.21419 33.6049 10.9371 31.2616 11.3276C33.1186 11.4647 35.4095 12.8813 35.4095 16.1264ZM26.0311 4.63511L25.1039 8.83544C25.1039 8.83544 24.8734 9.73464 25.659 9.73464H26.7407C29.5234 9.73464 31.4507 8.65703 31.4992 6.75873C31.5384 5.19278 30.1743 4.5143 28.2373 4.5143C27.3518 4.5143 26.4221 4.57394 26.0311 4.63511ZM58.8611 23.2274H55.8163L60.6442 1.49373C62.6409 1.03241 64.7426 0.941161 67.1766 0.961551C73.1178 0.985 75.8413 3.23146 75.8413 7.14736C75.8413 10.7355 72.9837 16.015 64.7665 16.015C63.9249 16.015 63.2011 15.9196 62.6786 15.885C62.6786 15.885 62.0093 18.9068 61.6112 20.6873C61.1096 22.9226 59.64 23.2274 58.8611 23.2274ZM65.4659 4.79334L64.1237 10.8532C64.1237 10.8532 63.691 12.1414 65.236 12.1414C65.4266 12.1495 65.6336 12.1551 65.8615 12.1551C69.3155 12.1286 71.0895 9.87605 71.0895 7.54394C71.0895 5.24956 69.5041 4.68527 67.5956 4.68527C66.621 4.68527 65.8895 4.73115 65.4659 4.79334ZM43.7638 13.6254C43.7638 17.056 45.7564 19.2495 49.1748 19.2495C50.5822 19.2495 52.1202 19.0135 54.1943 17.4924L53.3813 21.1462C53.3813 21.1462 53.1555 22.3584 51.8082 22.8294C50.7138 23.2398 49.5592 23.4264 47.8092 23.4264C42.9345 23.4264 38.1775 21.0265 38.1775 13.9155C38.1775 7.26373 42.44 0.50293 50.6684 0.50293C52.2828 0.50293 53.4241 0.730278 54.8855 1.2018C57.1391 1.9287 57.4129 3.14904 57.2635 3.88053C57.1111 4.62935 56.5794 6.42877 56.5794 6.42877C55.1618 5.16255 52.6926 4.80623 51.3199 4.80623C46.0603 4.80623 43.7638 10.0877 43.7638 13.6254ZM9.01081 10.7857C7.17164 8.79161 5.23153 7.58605 3.79913 6.89891C3.79913 6.89891 3.10129 6.55279 2.73682 6.35399C3.26798 5.16015 3.96684 4.30734 3.96684 4.30734C4.06573 4.17838 6.18272 1.6908 8.04484 2.56451C10.0787 3.47951 10.2857 7.67933 9.01081 10.7857ZM84.5695 10.7857C82.7303 8.79161 80.7902 7.58605 79.3578 6.89891C79.3578 6.89891 78.66 6.55279 78.2955 6.35399C78.8267 5.16015 79.5256 4.30734 79.5256 4.30734C79.6244 4.17838 81.7414 1.6908 83.6035 2.56451C85.6374 3.47951 85.8444 7.67933 84.5695 10.7857Z" fill="#002A8D"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M15.3212 13.9614C13.3383 17.1285 7.92886 20.7385 6.39605 21.2799C3.41503 22.5273 1.39693 20.214 1.22464 19.9714C0.668503 19.2552 0.533419 19.1038 0.264272 18.5813C0.211768 18.6679 5.98672 15.9816 8.05579 12.5061C10.2966 9.521 10.4919 3.66551 8.04458 2.56445C8.78473 2.93708 10.5286 3.93823 12.1022 5.34055C13.6722 6.6715 15.0292 8.41688 15.0001 8.39446C15.1658 8.61926 17.1324 11.0671 15.3212 13.9614ZM90.5588 8.39446C90.7245 8.61926 92.6911 11.0671 90.88 13.9614C88.8975 17.1285 83.4876 20.7385 81.9548 21.2799C78.9737 22.5273 76.9557 20.214 76.7834 19.9714C76.2272 19.2552 76.0921 19.1038 75.823 18.5813C75.7705 18.6679 81.5459 15.9816 83.6145 12.5061C85.8554 9.521 86.0506 3.66551 83.6033 2.56445C84.3434 2.93708 86.0873 3.93823 87.6609 5.34055C89.2309 6.6715 90.5884 8.41688 90.5588 8.39446Z" fill="#FF7800"></path> </svg></a>
+      <nav>
+        <a href="#">Productos</a>
+        <a href="#">Soluciones Digitales</a>
+        <a href="#">Beneficios</a>
+        <a href="#">Ayuda y Educación</a>
+      </nav>
+      <div class="botones">
+        <a class="btn b-buscar" href="#">🔍 Buscar</a>
+        <a class="btn b-banca demi" href="#">🔒 Ir a Telecrédito</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <span class="blob-o"></span>
+    <span class="blob-a"></span>
+    <span class="laptop">💻</span>
+    <span class="celu">📱</span>
+    <span class="cubo c1 demi">Pagos<br>Masivos</span>
+    <span class="cubo c2 demi">Factoring</span>
+    <span class="cubo c3 demi">Carta<br>Fianza</span>
+    <span class="cubo c4 demi">Letras y<br>Facturas</span>
+    <span class="cubo c5 demi"><i>Telecrédito<br>BCP</i></span>
+    <div class="caja">
+      <h1 class="demi">Gestiona tu empresa con Telecrédito BCP</h1>
+      <p>Opera desde la web y app de forma segura</p>
+      <a class="naranja demi" href="#">Ingresar ahora</a>
+      <div class="puntos"><i></i><i></i></div>
+      <div class="pausa">❚❚</div>
+    </div>
+  </section>
+
+  <!-- ¿Qué necesitas hacer hoy? -->
+  <section class="hoy">
+    <div class="caja">
+
+      <div>
+        <h2 class="demi">¿Qué necesitas hacer hoy?</h2>
+        <div class="rejilla">
+          <a class="acceso" href="#"><span class="icono">📋</span><span class="t">Pagos de mi empresa</span></a>
+          <a class="acceso" href="#"><span class="icono">💵</span><span class="t">Cobranzas de mi empresa</span></a>
+          <a class="acceso" href="#"><span class="icono">🐷</span><span class="t">Cuenta Corriente</span></a>
+          <a class="acceso" href="#"><span class="icono">💰</span><span class="t">Financiamiento Electrónico</span></a>
+
+          <a class="acceso" href="#"><span class="icono">🌎</span><span class="t">Comercio Exterior</span></a>
+          <a class="acceso" href="#"><span class="icono">👥</span><span class="t">Planilla y proveedores</span></a>
+          <a class="acceso" href="#"><span class="icono">％</span><span class="t">Ver mis beneficios</span></a>
+          <a class="acceso" href="#"><span class="icono redondo">?</span><span class="t">Ir a Ayuda Rápida</span></a>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <span class="tag demi">Mi Espacio BCP</span>
+        <div class="ilus"><span class="e">🛡️</span><span class="c">💳</span><span class="d">💵</span></div>
+        <h3 class="demi">¡Conoce tus productos preaprobados!</h3>
+        <ul>
+          <li>Solo con tu número de documento</li>
+          <li>Para clientes y no clientes BCP</li>
+        </ul>
+        <div class="form">
+          <div class="campo">
+            <select aria-label="Tipo de documento">
+              <option>RUC</option>
+              <option>DNI</option>
+            </select>
+            <input type="text" placeholder="RUC" aria-label="Número de documento">
+          </div>
+          <button class="envio demi" type="button">Conocer</button>
+        </div>
+        <p class="legal">Declaro conocer que esta información será utilizada únicamente para los fines de este proceso, y será tratada según lo indicado en la <b>Política de Privacidad (Protección de Datos Personales, sección 1)</b>.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <a class="flot g" href="#" aria-label="Configuración de cookies">⚙</a>
+  <a class="flot c" href="#" aria-label="Comunícate con nosotros">💬</a>
+
+</body>
+</html>

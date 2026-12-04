@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banco de Crédito del Perú | ViaBCP</title>
+
+  <!-- Ícono de la pestaña -->
+  <link rel="icon" type="image/png" sizes="32x32" href="IMAGEN/favicon.jpeg">
+  <link rel="apple-touch-icon" href="IMAGEN/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  
+
+  <!-- Íconos (se dibujan aquí una sola vez y se reutilizan) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+    <symbol id="i-cuentas" viewBox="0 0 32 32">
+      <path d="M7 17c0-5 4-9 9.5-9 2 0 3.8.6 5.3 1.6L25 8v4.8c1.3 1.2 2 2.8 2 4.5 0 1.3-.4 2.5-1 3.5V25h-4v-2.3c-1 .3-2 .5-3 .5h-4V25h-4v-3.5C8.8 20 7 18.7 7 17z"/>
+      <path d="M12 12h4"/><circle cx="21.5" cy="15" r=".8" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-tarjeta" viewBox="0 0 32 32">
+      <rect x="4" y="7" width="24" height="18" rx="3"/><path d="M4 13.5h24M8 20h4"/>
+    </symbol>
+    <symbol id="i-prestamo" viewBox="0 0 32 32">
+      <rect x="3" y="8" width="26" height="16" rx="3"/><circle cx="16" cy="16" r="3.5"/><path d="M7.5 16h.01M24.5 16h.01"/>
+    </symbol>
+    <symbol id="i-seguro" viewBox="0 0 32 32">
+      <path d="M16 4l9 3.5v7c0 6-4 10.5-9 13-5-2.5-9-7-9-13v-7z"/><path d="M11.5 15.5l3.5 3.5 6-6.5"/>
+    </symbol>
+    <symbol id="i-inversion" viewBox="0 0 32 32">
+      <rect x="4" y="17" width="6" height="10" rx="1.5"/><rect x="13" y="6" width="6" height="21" rx="1.5"/><rect x="22" y="12" width="6" height="15" rx="1.5"/>
+    </symbol>
+    <symbol id="i-cambio" viewBox="0 0 32 32">
+      <path d="M5 14a11 11 0 0118.5-6"/><path d="M24 3.5V9h-5.5"/><path d="M27 18a11 11 0 01-18.5 6"/><path d="M8 28.5V23h5.5"/>
+      <text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="700" font-family="Arial, sans-serif" fill="currentColor" stroke="none">S/</text>
+    </symbol>
+    <symbol id="i-foco" viewBox="0 0 32 32">
+      <path d="M16 3a8.5 8.5 0 00-4.5 15.7V22h9v-3.3A8.5 8.5 0 0016 3z"/><path d="M12.5 25.5h7M13.5 29h5"/>
+    </symbol>
+    <symbol id="i-movil" viewBox="0 0 32 32">
+      <rect x="9" y="3" width="14" height="26" rx="3"/><path d="M13.5 24.5h5"/>
+    </symbol>
+    <symbol id="i-monitor" viewBox="0 0 32 32">
+      <rect x="4" y="5" width="24" height="16" rx="2"/><path d="M16 21v5.5M10 27.5h12"/>
+    </symbol>
+    <symbol id="i-yape" viewBox="0 0 32 32">
+      <path d="M16 4a11 11 0 11-5.5 20.5L5 27l1.8-5.5A11 11 0 0116 4z"/>
+      <text x="16" y="19.5" text-anchor="middle" font-size="12" font-weight="700" font-family="Arial, sans-serif" fill="currentColor" stroke="none">S/</text>
+    </symbol>
+    <symbol id="i-io" viewBox="0 0 32 32">
+      <text x="16" y="22" text-anchor="middle" font-size="17" font-weight="800" font-family="Arial, sans-serif" fill="currentColor" stroke="none">iO</text>
+    </symbol>
+    <symbol id="i-qore" viewBox="0 0 32 32">
+      <circle cx="15" cy="15" r="10.5"/><path d="M24 21.5l1.3 3L28.5 26l-3.2 1.3L24 30.5l-1.3-3.2L19.5 26l3.2-1.5z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-bolsa" viewBox="0 0 32 32">
+      <path d="M11.5 4.5h9l-2 4.5h-5z"/><path d="M13 9C7 13 5.5 19 7.5 24c2 4 15 4 17 0 2-5 .5-11-5.5-15"/>
+      <text x="16" y="23" text-anchor="middle" font-size="8" font-weight="700" font-family="Arial, sans-serif" fill="currentColor" stroke="none">S/</text>
+    </symbol>
+    <symbol id="i-cuotas" viewBox="0 0 32 32">
+      <rect x="11" y="3" width="10" height="12" rx="1.5"/><path d="M14 8h4"/>
+      <path d="M3 19h5l5 2.5h6.5c1.2 0 2 1.3 1 2.3l-1 .8"/><path d="M8 28l5 1.5 9-3 6-5c1-1 0-2.5-1.5-2l-6 2.5"/>
+    </symbol>
+    <symbol id="i-cohete" viewBox="0 0 32 32">
+      <path d="M24 4c4-.5 5.5 1 5 5-.5 4-4 8-9 11l-6-6c3-5 6.5-8.5 10-10z"/><circle cx="21.5" cy="10.5" r="1.8"/>
+      <path d="M13.5 14l-5 .5-3 4.5 5.5.5M18 18.5l-.5 5-4.5 3-.5-5.5M9 24c-2 .5-3.5 2-4 4 2-.5 3.5-2 4-4z"/>
+    </symbol>
+    <symbol id="i-ayuda" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="12"/><path d="M12.5 13a3.5 3.5 0 116 2c-1.2 1.2-2.5 1.8-2.5 3.5"/><path d="M16 22.5h.01"/>
+    </symbol>
+    <symbol id="i-libro" viewBox="0 0 32 32">
+      <path d="M6 7a3 3 0 013-3h17v19H9a3 3 0 00-3 3V7z"/><path d="M6 26a3 3 0 003 3h17v-3.5"/><path d="M12 10h9"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 32 32">
+      <path d="M16 29s-9-8-9-14.5a9 9 0 0118 0C25 21 16 29 16 29z"/><circle cx="16" cy="14.5" r="3.2"/>
+    </symbol>
+  </svg>
+
+  <!-- ========== PARTE 1: BANNER ========== -->
+  <div class="banner" id="banner">
+  <a class="enlace" href="TARJETABCP.HTML"  rel="noopener">
+  <span aria-hidden="true">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;💳</span>
+  <span>Solicita tu Tarjeta de Crédito BCP en segundos por la web</span>
+  <span aria-hidden="true">👈 →</span>
+</a>
+  <button type="button" class="cerrar" aria-label="Cerrar aviso" onclick="document.getElementById('banner').style.display='none'">
+    <svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+ </div>
+
+  <!-- ========== PARTE 3: BARRA SUPERIOR ========== -->
+  <div class="barra-top">
+  <div class="contenedor barra-top-contenido">
+    <nav class="segmentos" aria-label="Segmentos">
+      <a href="INDEX.HTML" class="activo">Personas</a>
+      <a href="PYMES.HTML">PyMES</a>
+      <a href="EMPRESAS.HTML">Empresas</a>
+    </nav>
+    <div class="idiomas">
+      <a href="#" class="activo" data-idioma="es">Español</a>
+      <span>/</span>
+      <a href="QUECHUA.HTML" data-idioma="qu">Quechua</a>
+    </div>
+  </div>
+</div>
+
+  <!-- ========== PARTE 4: MENÚ PRINCIPAL ========== -->
+  <header class="menu">
+    <div class="contenedor menu-contenido">
+
+      <a href="INDEX.HTML" class="logo" aria-label="BCP">
+  <img src="IMAGEN/logo-bcp.png" width="96" height="28" alt="BCP">
+</a>
+      <nav class="opciones" aria-label="Menú principal">
+        <div class="item">
+          <span class="item-titulo" tabindex="0" role="button" aria-haspopup="true" aria-controls="menu-productos">Productos <svg class="chevron" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="desplegable" id="menu-productos">
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-cuentas"/></svg>
+            <span>Cuentas</span>
+            <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-tarjeta"/></svg>
+            <span>Tarjetas</span>
+            <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-prestamo"/></svg>
+            <span>Préstamos</span>
+            <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-seguro"/></svg>
+            <span>Seguros</span>
+            <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-inversion"/></svg>
+            <span>Inversiones</span>
+            <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-cambio"/></svg>
+            <span>Tipo de cambio</span>
+            <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-foco"/></svg>
+            <span>Servicios</span>
+            <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg>
+          </a>
+          </div>
+        </div>
+        <div class="item">
+          <span class="item-titulo" tabindex="0" role="button" aria-haspopup="true" aria-controls="menu-digitales">Soluciones Digitales <svg class="chevron" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="desplegable" id="menu-digitales">
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-movil"/></svg>
+            <span>Banca Móvil</span>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-monitor"/></svg>
+            <span>Banca por Internet</span>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-yape"/></svg>
+            <span>Yape</span>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-io"/></svg>
+            <span>Tarjeta de Crédito iO</span>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-cambio"/></svg>
+            <span>Pago Automático</span>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-foco"/></svg>
+            <span>Otras soluciones</span>
+          </a>
+          </div>
+        </div>
+        <div class="item">
+          <span class="item-titulo" tabindex="0" role="button" aria-haspopup="true" aria-controls="menu-beneficios">Beneficios <svg class="chevron" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="desplegable" id="menu-beneficios">
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-qore"/></svg>
+            <span>Programa de Lealtad Qore <b class="nuevo">Nuevo</b></span>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-bolsa"/></svg>
+            <span>Mundo Cuenta Sueldo QORE</span>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-tarjeta"/></svg>
+            <span>Mundo Tarjetas de Crédito</span>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-cuotas"/></svg>
+            <span>Cuotas Sin Intereses</span>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-cohete"/></svg>
+            <span>Mi Espacio BCP</span>
+          </a>
+          </div>
+        </div>
+        <div class="item">
+          <span class="item-titulo" tabindex="0" role="button" aria-haspopup="true" aria-controls="menu-ayuda">Ayuda y Educación <svg class="chevron" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="desplegable" id="menu-ayuda">
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-ayuda"/></svg>
+            <span>Centro de Ayuda</span>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-libro"/></svg>
+            <span>Cursos Virtuales ABC</span>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-prestamo"/></svg>
+            <span>Facilidades de Pago</span>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-seguro"/></svg>
+            <span>Alerta fraude</span>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-pin"/></svg>
+            <span>Ubícanos</span>
+          </a>
+          <a class="op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-tarjeta"/></svg>
+            <span>Procesos pendientes</span>
+          </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="botones">
+
+        <!-- Buscar -->
+        <a class="btn btn-buscar" href="buscar.html">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <circle cx="14.5" cy="14.5" r="6" stroke="#1a56f0" stroke-width="2.4"/>
+            <path d="M19 19l5 5" stroke="#1a56f0" stroke-width="2.7" stroke-linecap="round"/>
+            <path d="M14.5 11.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#1a56f0"/>
+            <path d="M7 1.5l1.2 2.9 2.9 1.2-2.9 1.2L7 9.7 5.8 6.8 2.9 5.6l2.9-1.2z" fill="#1a56f0"/>
+            <path d="M3 11l.7 1.6 1.6.7-1.6.7L3 15.6l-.7-1.6-1.6-.7 1.6-.7z" fill="#1a56f0"/>
+          </svg>
+          Buscar
+        </a>
+
+        <!-- Abrir cuenta -->
+        <a class="btn btn-cuenta" href="abrir-cuenta.html">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4a5568" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 3h6l-1.4 3h-3.2z"/>
+            <path d="M10.4 6C6 9.5 5 13.5 6.5 17c1.5 3 9.5 3 11 0 1.5-3.5.5-7.5-3.9-11"/>
+            <text x="12" y="16.2" text-anchor="middle" font-size="6.5" font-weight="700" font-family="Arial, sans-serif" fill="#4a5568" stroke="none">S/</text>
+          </svg>
+          Abrir cuenta
+        </a>
+
+        <!-- Banca por Internet -->
+        <a class="btn btn-banca" href="banca-por-internet.html">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="11" rx="2.5" fill="#fff"/>
+            <path d="M8 10V7.5a4 4 0 018 0V10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="12" cy="15.5" r="1.6" fill="#ff7800"/>
+          </svg>
+          Banca por Internet
+        </a>
+
+      </div>
+
+    </div>
+  </header>
+
+
+  
+
+  <!-- ========== CARRUSEL (100% HTML + CSS, sin JavaScript) ========== -->
+<section class="bcp-banner" aria-roledescription="carousel" aria-label="Promociones">
+
+  <input class="bcp-banner__ctl" type="radio" name="bcp-slide" id="bcp-play" checked aria-label="Reproducir">
+  <input class="bcp-banner__ctl" type="radio" name="bcp-slide" id="bcp-pause" aria-label="Pausar">
+  <input class="bcp-banner__ctl" type="radio" name="bcp-slide" id="bcp-s1" aria-label="Banner 1">
+  <input class="bcp-banner__ctl" type="radio" name="bcp-slide" id="bcp-s2" aria-label="Banner 2">
+  <input class="bcp-banner__ctl" type="radio" name="bcp-slide" id="bcp-s3" aria-label="Banner 3">
+  <input class="bcp-banner__ctl" type="radio" name="bcp-slide" id="bcp-s4" aria-label="Banner 4">
+
+  <div class="bcp-banner__slides">
+
+    <!-- Slide 1 -->
+    <div class="bcp-banner__slide" role="group" aria-roledescription="slide" aria-label="1 de 4">
+      <div class="bcp-banner__inner">
+        <div class="bcp-banner__texto">
+          <h2 class="bcp-banner__titulo">¡Tus ahorros te premian todos los días!</h2>
+          <p class="bcp-banner__sub">Sorteos de s/5mil, s/10 mil y hasta s/20 mil</p>
+          <a class="bcp-banner__btn" href="AHORROS.HTML">Regístrate aquí</a>
+        </div>
+        <div class="bcp-banner__visual">
+          <img class="bcp-banner__premios" src="IMAGEN/banner-1-ahorros.jpeg" width="656" height="404" alt="Persona y cobaya sosteniendo un cheque gigante de BCP: Ganaste S/20,000">
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="bcp-banner__slide" role="group" aria-roledescription="slide" aria-label="2 de 4">
+      <div class="bcp-banner__inner">
+        <div class="bcp-banner__texto">
+          <h2 class="bcp-banner__titulo">Pide tu Tarjeta de Crédito BCP</h2>
+          <p class="bcp-banner__sub">Hazlo en segundos desde la web</p>
+          <a class="bcp-banner__btn" href="TARJETAS.HTML">Pídela Aquí</a>
+        </div>
+        <div class="bcp-banner__visual">
+          <img class="bcp-banner__premios" src="IMAGEN/banner-2-tarjetas.jpg" width="692" height="438" alt="Tarjetas de crédito BCP saliendo de una caja con regalos">
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="bcp-banner__slide" role="group" aria-roledescription="slide" aria-label="3 de 4">
+      <div class="bcp-banner__inner">
+        <div class="bcp-banner__texto">
+          <h2 class="bcp-banner__titulo">¡Esta Navidad, 25 <br> premios te esperan!</h2>
+
+          <p class="bcp-banner__sub">Desembolsa tu préstamo digital y participa</p>
+          <a class="bcp-banner__btn" href="PRESTAMOS.HTML">Hazlo aquí</a>
+        </div>
+        <div class="bcp-banner__visual">
+          <img class="bcp-banner__premios" src="IMAGEN/banner-3-prestamos.jpg" width="698" height="440" alt="Premios: celular, televisor, parrilla, gift cards, cena y experiencias">
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="bcp-banner__slide" role="group" aria-roledescription="slide" aria-label="4 de 4">
+      <div class="bcp-banner__inner">
+        <div class="bcp-banner__texto">
+          <h2 class="bcp-banner__titulo">¡Gana uno de los 20 premios de S/50,000!</h2>
+          <p class="bcp-banner__sub">Compra con tus Tarjetas BCP</p>
+          <a class="bcp-banner__btn" href="PREMIOS.HTML">Regístrate aquí</a>
+        </div>
+        <div class="bcp-banner__visual">
+          <img class="bcp-banner__premios" src="IMAGEN/banner-4-premios.jpg" width="656" height="438" alt="Mujer sonriente con bolsas de compras imaginando un auto, un globo aerostático y una piscina">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bcp-banner__puntos">
+    <label class="bcp-banner__punto" for="bcp-s1"><span class="bcp-banner__sr">Ir al banner 1</span></label>
+    <label class="bcp-banner__punto" for="bcp-s2"><span class="bcp-banner__sr">Ir al banner 2</span></label>
+    <label class="bcp-banner__punto" for="bcp-s3"><span class="bcp-banner__sr">Ir al banner 3</span></label>
+    <label class="bcp-banner__punto" for="bcp-s4"><span class="bcp-banner__sr">Ir al banner 4</span></label>
+  </div>
+
+  <label class="bcp-banner__pausa bcp-banner__pausa--pause" for="bcp-pause">
+    <span class="bcp-banner__sr">Pausar carrusel</span>
+    <svg class="ico-pausa" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+    <svg class="ico-play" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>
+  </label>
+  <label class="bcp-banner__pausa bcp-banner__pausa--play" for="bcp-play">
+    <span class="bcp-banner__sr">Reproducir carrusel</span>
+    <svg class="ico-pausa" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+    <svg class="ico-play" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>
+  </label>
+
+</section>
+
+  <!-- ========== BLOQUE 4: ¿Qué necesitas hacer hoy? ========== -->
+<section class="bcp-hoy" aria-labelledby="bcp-hoy-titulo">
+  <div class="bcp-hoy__contenedor">
+
+    <!-- Accesos rápidos -->
+    <div>
+      <h2 class="bcp-hoy__titulo" id="bcp-hoy-titulo">¿Qué necesitas hacer hoy?</h2>
+      <ul class="bcp-hoy__accesos">
+      
+      <li>
+        <a class="bcp-hoy__acceso" href="ABRIRR.HTML">
+          <span class="bcp-hoy__insignia">Sorteo</span>
+          <span class="bcp-hoy__icono"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(24 0) scale(-1 1)"><path class="f" d="M5 11.2c0-3 3-5.2 6.8-5.2 1.2 0 2.3.2 3.2.7L17 5v3c1.4.7 2.3 2 2.4 3.4l1.6.5v2.6l-1.7.5c-.4.9-1 1.7-1.9 2.3V19h-2.5v-1.5h-4.8V19H7.6v-2.6C6 15.5 5 13.5 5 11.2z"/><circle class="d" cx="15.8" cy="10.8" r=".8"/><path class="d" d="M10.2 8.4h3"/><path d="M5 10.3C3.8 10.3 3.2 9.3 3.8 8.3"/></g></svg></span>
+          <span class="bcp-hoy__etiqueta">Abrir una cuenta</span>
+        </a>
+      </li>
+      <li>
+        <a class="bcp-hoy__acceso" href="OBTENER.HTML">
+          <span class="bcp-hoy__icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="3" y="5.5" width="18" height="13" rx="2.2"/><path class="d" d="M3 10h18M6.5 14.5h4"/></svg></span>
+          <span class="bcp-hoy__etiqueta">Obtener una Tarjeta</span>
+        </a>
+      </li>
+      <li>
+        <a class="bcp-hoy__acceso" href="SOLICITAR.HTML">
+          <span class="bcp-hoy__icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M9 3h6l-1.5 3h-3zM10.5 6C7 8 5 11 5 14.5 5 18 7.5 21 12 21s7-3 7-6.5C19 11 17 8 13.5 6"/><text class="d" x="12" y="17.5" text-anchor="middle">S/</text></svg></span>
+          <span class="bcp-hoy__etiqueta">Solicitar un Préstamo</span>
+        </a>
+      </li>
+      <li>
+        <a class="bcp-hoy__acceso" href="SUELDO.HTML">
+          <span class="bcp-hoy__icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="2.5" y="6" width="19" height="12" rx="2"/><circle class="d" cx="12" cy="12" r="2.5"/><path class="d" d="M6 12h.01M18 12h.01"/></svg></span>
+          <span class="bcp-hoy__etiqueta">Adelantar mi Sueldo</span>
+        </a>
+      </li>
+      <li>
+        <a class="bcp-hoy__acceso" href="SOAT.HTML">
+          <span class="bcp-hoy__insignia">Promo</span>
+          <span class="bcp-hoy__icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M5 12l1.5-4.5A2 2 0 0 1 8.4 6h7.2a2 2 0 0 1 1.9 1.5L19 12"/><rect class="f" x="3" y="12" width="18" height="6" rx="2"/><path class="d" d="M6.5 15h.01M17.5 15h.01"/><path d="M5.5 18v2M18.5 18v2"/></svg></span>
+          <span class="bcp-hoy__etiqueta">SOAT Virtual desde S/47.00</span>
+        </a>
+      </li>
+      <li>
+        <a class="bcp-hoy__acceso" href="PROTEGER.HTML">
+          <span class="bcp-hoy__icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path class="d" d="M9 12l2 2 4-4"/></svg></span>
+          <span class="bcp-hoy__etiqueta">Proteger mis Tarjetas</span>
+        </a>
+      </li>
+      <li>
+        <a class="bcp-hoy__acceso" href="BENEFICIOS.HTML">
+          <span class="bcp-hoy__icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="3" y="3" width="18" height="18" rx="2"/><path class="d" d="M8 16l8-8"/><circle class="d" cx="9" cy="9" r="1"/><circle class="d" cx="15" cy="15" r="1"/></svg></span>
+          <span class="bcp-hoy__etiqueta">Ver mis beneficios</span>
+        </a>
+      </li>
+      <li>
+        <a class="bcp-hoy__acceso" href="#" data-ayuda-abrir aria-haspopup="dialog">
+         <span class="bcp-hoy__icono bcp-hoy__icono--redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="12" r="9"/><path class="d" d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><path class="d" d="M12 17h.01"/></svg></span>
+         <span class="bcp-hoy__etiqueta">Ir a Ayuda Rápida</span>
+       </a>
+      </li>
+      </ul>
+    </div>
+
+    <!-- Tarjeta Mi Espacio BCP -->
+    <div class="bcp-hoy__tarjeta">
+      <span class="bcp-hoy__etiqueta-espacio">Mi Espacio BCP</span>
+
+      <h2 class="bcp-hoy__tarjeta-titulo">¡Conoce tus productos preaprobados!</h2>
+      <img class="bcp-hoy__ilustracion" src="IMAGEN/escudo-productos.svg" width="225" height="225" alt="">
+
+      <ul class="bcp-hoy__lista">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Solo con tu número de documento.</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Para clientes y no clientes BCP.</li>
+      </ul>
+
+      <form class="bcp-hoy__form" action="#" method="get">
+        <div class="bcp-hoy__campo">
+          <label class="bcp-hoy__sr" for="bcp-hoy-tipo">Tipo de documento</label>
+          <select class="bcp-hoy__tipo" id="bcp-hoy-tipo" name="tipo-documento">
+            <option value="DNI" selected>DNI</option>
+            <option value="RUC">RUC</option>
+          </select>
+          <label class="bcp-hoy__sr" for="bcp-hoy-numero">Número de documento</label>
+          <input class="bcp-hoy__numero" id="bcp-hoy-numero" name="numero-documento" type="text"
+       inputmode="numeric" placeholder="Nro Documento" required
+       minlength="8" maxlength="8" pattern="[0-9]{8}"
+       title="El DNI tiene 8 números" autocomplete="off">
+        </div>
+        <button class="bcp-hoy__btn" type="submit"><a href="DNI.HTML">Conocer</a></button>
+      </form>
+
+      <p class="bcp-hoy__legal">
+        Declaro conocer que esta información será utilizada únicamente para los fines de este proceso, y será tratada
+        según lo indicado en la <a href="#">Política de Privacidad (Protección de Datos Personales, sección 1)</a>.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ========== BLOQUE 5: PROMOCIONES Y BENEFICIOS + EDUCACIÓN ========== -->
+<section class="bcp-promo" aria-labelledby="bcp-promo-titulo">
+  <div class="bcp-promo__contenedor">
+
+    <div class="bcp-promo__izq">
+      <p class="bcp-eyebrow">Promociones y beneficios</p>
+      <h2 class="bcp-promo__titulo" id="bcp-promo-titulo">Explora las mejores promociones con BCP</h2>
+
+      <div class="bcp-promo__grid">
+        <div class="bcp-promo__col">
+          <a class="tarjeta tarjeta--a" href="#">
+            <svg class="tarjeta__arte" viewBox="0 0 202 153" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="gA1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b6cf0"/><stop offset="1" stop-color="#0a2a8a"/></linearGradient>
+                <linearGradient id="gA2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cf0ff" stop-opacity=".85"/><stop offset="1" stop-color="#3ac6e0" stop-opacity=".35"/></linearGradient>
+                <linearGradient id="gA3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4c26b"/><stop offset="1" stop-color="#c8872b"/></linearGradient>
+              </defs>
+              <path d="M100 8L142 21V58C142 82 123 97 100 106C77 97 58 82 58 58V21Z" fill="url(#gA2)" stroke="#aef4ff" stroke-width="2"/>
+              <g transform="rotate(-8 80 70)">
+                <rect x="34" y="42" width="92" height="58" rx="6" fill="url(#gA1)"/>
+                <rect x="42" y="64" width="14" height="10" rx="2" fill="#e9c46a"/>
+                <text x="44" y="56" font-family="Arial Black,Arial,sans-serif" font-size="9" font-style="italic" fill="#fff">&#8250;BCP&#8250;</text>
+                <path d="M96 100L126 78V100Z" fill="#ff7a00"/>
+              </g>
+              <path d="M127 74V62a13 13 0 0 1 26 0V74" fill="none" stroke="url(#gA3)" stroke-width="7"/>
+              <rect x="118" y="72" width="44" height="40" rx="6" fill="url(#gA3)"/>
+              <circle cx="140" cy="88" r="5" fill="#7a4a12"/><rect x="138" y="90" width="4" height="12" rx="2" fill="#7a4a12"/>
+            </svg>
+            <img class="tarjeta__img" src="IMAGEN/promo-seguro.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+            <span class="tarjeta__texto">¡Obtén tu Seguro de Protección de Tarjetas y cuida tu dinero!</span>
+            <svg class="tarjeta__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="tarjeta tarjeta--c" href="#">
+            <svg class="tarjeta__arte" viewBox="0 0 202 122" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <ellipse cx="40" cy="95" rx="42" ry="14" fill="#2a63e0" opacity=".55"/>
+              <ellipse cx="170" cy="40" rx="30" ry="10" fill="#2a63e0" opacity=".45"/>
+              <rect x="62" y="12" width="52" height="120" rx="8" fill="#fff"/>
+              <rect x="66" y="16" width="44" height="112" rx="5" fill="#eaf1ff"/>
+              <rect x="66" y="16" width="44" height="22" rx="5" fill="#1450ff"/>
+              <text x="88" y="30" font-family="Arial,sans-serif" font-size="6" fill="#fff" text-anchor="middle">&#8250;BCP&#8250;</text>
+              <text x="88" y="52" font-family="Arial,sans-serif" font-size="7" font-weight="700" fill="#0a2a8a" text-anchor="middle">Préstamo</text>
+              <text x="88" y="61" font-family="Arial,sans-serif" font-size="7" font-weight="700" fill="#0a2a8a" text-anchor="middle">100% Online</text>
+              <rect x="72" y="68" width="32" height="20" rx="3" fill="#cfe0ff"/>
+              <circle cx="152" cy="34" r="8" fill="#f1c9a5"/>
+              <path d="M144 32Q146 22 156 24Q162 28 160 34Q156 28 144 32Z" fill="#2a1a14"/>
+              <rect x="144" y="43" width="16" height="40" rx="6" fill="#e7a9a2"/>
+              <rect x="146" y="82" width="5" height="40" fill="#d99a92"/><rect x="153" y="82" width="5" height="40" fill="#d99a92"/>
+              <path d="M160 46L170 30" stroke="#f1c9a5" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <img class="tarjeta__img" src="IMAGEN/promo-prestamo.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+            <span class="tarjeta__texto">Pide un Préstamo online y obtén tu dinero al instante</span>
+            <svg class="tarjeta__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="bcp-promo__col">
+          <a class="tarjeta tarjeta--b" href="#">
+            <svg class="tarjeta__arte" viewBox="0 0 202 123" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="gB1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fa5d8"/><stop offset="1" stop-color="#8ad9ee"/></linearGradient></defs>
+              <rect width="202" height="123" fill="url(#gB1)"/>
+              <circle cx="158" cy="20" r="14" fill="#ffe27a"/>
+              <rect y="72" width="202" height="26" fill="#2dc4cf"/>
+              <rect y="96" width="202" height="27" fill="#f2d08a"/>
+              <path d="M0 0H72Q42 8 22 44Q18 18 0 14Z" fill="#2e8b57"/>
+              <path d="M0 0H40Q20 6 8 28Q4 12 0 10Z" fill="#1f6b43"/>
+              <path d="M150 74Q176 52 198 76Z" fill="#ff7a3d"/><rect x="173" y="74" width="2" height="30" fill="#8a5a2b"/>
+              <g transform="rotate(-6 100 50)" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" text-anchor="middle">
+                <text x="100" y="50" font-size="22" fill="#fff" stroke="#0b3ea8" stroke-width="3" paint-order="stroke" textLength="150" lengthAdjust="spacingAndGlyphs">WARDADITOS</text>
+                <text x="100" y="76" font-size="26" fill="#fff" stroke="#0b3ea8" stroke-width="3" paint-order="stroke" textLength="120" lengthAdjust="spacingAndGlyphs">TE SALVA</text>
+              </g>
+            </svg>
+            <img class="tarjeta__img" src="IMAGEN/promo-wardaditos.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+            <span class="tarjeta__texto">¡Gana hasta S/20 con Wardaditos!</span>
+            <svg class="tarjeta__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="tarjeta tarjeta--d" href="#">
+            <svg class="tarjeta__arte" viewBox="0 0 202 153" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="gD1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8a"/><stop offset="1" stop-color="#c8962d"/></linearGradient>
+                <linearGradient id="gD2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8e8ee"/><stop offset="1" stop-color="#a9abb5"/></linearGradient>
+              </defs>
+              <ellipse cx="112" cy="136" rx="62" ry="12" fill="#d3d3da"/>
+              <g transform="rotate(-24 135 62)"><rect x="112" y="46" width="56" height="34" rx="5" fill="url(#gD2)"/></g>
+              <g transform="rotate(-14 140 80)"><rect x="112" y="64" width="56" height="34" rx="5" fill="url(#gD1)"/></g>
+              <g transform="rotate(22 50 90)"><rect x="34" y="78" width="32" height="20" rx="3" fill="#1d5bd6"/></g>
+              <rect x="70" y="8" width="58" height="122" rx="9" fill="#fff" stroke="#2b2b33" stroke-width="3"/>
+              <rect x="76" y="22" width="46" height="14" rx="3" fill="#dce8ff"/>
+              <rect x="76" y="42" width="46" height="8" rx="2" fill="#f0f3fa"/>
+              <rect x="76" y="54" width="46" height="8" rx="2" fill="#f0f3fa"/>
+              <rect x="76" y="66" width="46" height="8" rx="2" fill="#f0f3fa"/>
+              <rect x="138" y="96" width="34" height="34" rx="7" fill="#1450ff"/>
+              <text x="155" y="117" font-family="Arial Black,Arial,sans-serif" font-size="8" font-style="italic" fill="#fff" text-anchor="middle">&#8250;BCP&#8250;</text>
+            </svg>
+            <img class="tarjeta__img" src="IMAGEN/promo-tarjeta.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+            <span class="tarjeta__texto">¡Tu Tarjeta de Crédito en segundos!</span>
+            <svg class="tarjeta__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <a class="bcp-grande" href="#">
+      <svg class="bcp-grande__arte" viewBox="0 0 469 404" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="gG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a9c85"/><stop offset=".55" stop-color="#a7aea5"/><stop offset="1" stop-color="#5a5e5b"/></linearGradient>
+        </defs>
+        <rect width="469" height="404" fill="url(#gG1)"/>
+        <rect x="70" y="100" width="150" height="85" fill="#c98a6f" opacity=".75"/>
+        <rect x="115" y="72" width="60" height="34" fill="#b97a60" opacity=".8"/>
+        <ellipse cx="30" cy="150" rx="46" ry="80" fill="#4f7a45" opacity=".85"/>
+        <ellipse cx="250" cy="130" rx="30" ry="46" fill="#5d8a50" opacity=".6"/>
+        <path d="M210 0H469V404H100Q190 250 210 0Z" fill="#1b1d1f"/>
+        <path d="M200 0H469V60Q330 40 215 90Z" fill="#2a2d30"/>
+        <path d="M262 404Q272 262 345 236L432 242Q469 300 469 404Z" fill="#5a86a8"/>
+        <path d="M336 236L372 296L404 240Z" fill="#e9e4dc"/>
+        <rect x="350" y="214" width="26" height="30" rx="10" fill="#c58a63"/>
+        <circle cx="362" cy="178" r="40" fill="#c58a63"/>
+        <path d="M322 176Q320 130 366 132Q404 136 400 176Q392 150 362 152Q336 152 322 176Z" fill="#1a1411"/>
+        <g transform="rotate(16 300 300)"><rect x="286" y="268" width="30" height="58" rx="5" fill="#d9c4a0"/></g>
+        <path d="M268 404Q300 330 330 310" stroke="#c58a63" stroke-width="22" stroke-linecap="round" fill="none"/>
+        <ellipse cx="430" cy="380" rx="80" ry="50" fill="#3a1f1a"/>
+      </svg>
+      <img class="tarjeta__img" src="IMAGEN/promo-banca-movil.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+      <span class="bcp-grande__contenido">
+        <span class="bcp-grande__tag">App Banca Móvil BCP</span>
+        <span class="bcp-grande__titulo">Realiza operaciones desde donde estés</span>
+        <span class="bcp-grande__enlace">Descubre más <svg class="tarjeta__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </span>
+    </a>
+
+  </div>
+
+  <div class="bcp-edu__contenedor">
+    <div class="bcp-edu__izq">
+      <p class="bcp-eyebrow">Educación</p>
+      <h2 class="bcp-edu__titulo">¡Únete al 1.4 MILLONES de capacitados!</h2>
+      <a class="bcp-edu__enlace" href="#">Ir al Campus ABC <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="bcp-edu__grid">
+      <a class="tarjeta tarjeta--edu tarjeta--e1" href="#">
+        <img class="tarjeta__img" src="IMAGEN/edu-curso.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+        <span class="tarjeta__info">
+          <span class="tarjeta__badge">Curso online</span>
+          <span class="tarjeta__titulo">Mi historial Crediticio</span>
+          <span class="tarjeta__sub">Ponte a prueba y certifícate gratis</span>
+        </span>
+        <svg class="tarjeta__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="tarjeta tarjeta--edu tarjeta--e2" href="#">
+        <img class="tarjeta__img" src="IMAGEN/edu-blog.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+        <span class="tarjeta__info">
+          <span class="tarjeta__badge">Blog BCP</span>
+          <span class="tarjeta__titulo">Conoce nuestro Blog BCP</span>
+          <span class="tarjeta__sub">Encuentra artículos novedosos</span>
+        </span>
+        <svg class="tarjeta__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="tarjeta tarjeta--edu tarjeta--e3" href="#">
+        <img class="tarjeta__img" src="IMAGEN/edu-podcast.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+        <span class="tarjeta__info">
+          <span class="tarjeta__badge">Podcast</span>
+          <span class="tarjeta__titulo">Aprende a manejar tu dinero</span>
+          <span class="tarjeta__sub">1h 32m</span>
+        </span>
+        <svg class="tarjeta__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ==========
+     Pégalo en index.html justo después del cierre de la sección "Promociones y Educación"
+     y antes del botón de accesibilidad. -->
+<footer class="bcp-footer" aria-label="Pie de página">
+
+  <!-- Línea con botón "volver arriba" -->
+  <div class="bcp-footer__top">
+    <button type="button" class="bcp-footer__subir" aria-label="Volver arriba"
+            onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
+    </button>
+  </div>
+
+  <div class="bcp-footer__contenedor">
+    <div class="bcp-footer__main">
+
+      <nav class="bcp-footer__col" aria-labelledby="ft-sobre">
+        <h3 id="ft-sobre">Sobre el BCP</h3>
+        <ul>
+          <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener">Nuestra historia y principios</a></li>
+          <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener">Información para inversionistas BCP</a></li>
+          <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener">Responsabilidad Social BCP</a></li>
+          <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener">Centro de Innovación</a></li>
+          <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener">Trabaja con nosotros</a>
+              <span class="bcp-footer__postula">¡Postula hoy!</span></li>
+        </ul>
+      </nav>
+
+      <nav class="bcp-footer__col" aria-labelledby="ft-ayuda">
+        <h3 id="ft-ayuda">Ayuda</h3>
+        <ul>
+          <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener">Cancela tu producto</a></li>
+          <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener">Cancela tu tarjeta de crédito</a></li>
+          <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener">Cancela tu seguro</a></li>
+          <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener">Solicitud de Ajustes Razonables</a></li>
+        </ul>
+      </nav>
+
+      <nav class="bcp-footer__col" aria-labelledby="ft-legales">
+        <h3 id="ft-legales">Legales</h3>
+        <ul>
+          <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener">Tasas y tarifas</a></li>
+          <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener">Transparencia de información</a></li>
+          <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener">Declaración del Beneficiario final</a></li>
+          <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener">¿Cómo protegemos tus datos?</a></li>
+          <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener">Accesibilidad</a></li>
+        </ul>
+      </nav>
+
+      <nav class="bcp-footer__col" aria-labelledby="ft-novedades">
+        <h3 id="ft-novedades">Novedades</h3>
+        <ul>
+          <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener">Ganadores de sorteos y promociones 2026</a></li>
+        </ul>
+      </nav>
+
+      <!-- Contáctanos -->
+      <div class="bcp-footer__contacto">
+        <h4>Contáctanos</h4>
+        <!-- Cambia el enlace de WhatsApp por el tuyo: https://wa.me/51NUMERO -->
+        <a class="bcp-footer__wsp" href="https://wa.me/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.6A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.3 3.2 6.5 6.5 6.5l1.2-1.5-2.2-1.2-.9.8c-1-.4-2-1.4-2.4-2.4l.8-.9-1.2-2.2z"/></svg>
+          Chatea por Whatsapp
+        </a>
+        <a class="bcp-footer__agencia" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.3 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg>
+          Ubica una Agencia
+        </a>
+      </div>
+
+      <!-- Síguenos -->
+      <div class="bcp-footer__redes">
+        <h4>Síguenos</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="9"/><path d="M13.5 20v-7h2.3l.4-2.7h-2.7V9c0-.8.3-1.3 1.4-1.3h1.4V5.3c-.3 0-1.1-.1-2-.1-2 0-3.3 1.2-3.3 3.400v1.900H8.700V13h2.300v7"/></svg></a></li>
+          <li><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.200 9.500v5l4.300-2.500z"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.500V16M8 7.700v.1M11.500 16v-5.500M11.500 12.800c0-1.500 1-2.400 2.200-2.400s2 .9 2 2.400V16"/></svg></a></li>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg></a></li>
+        </ul>
+      </div>
+
+      <!-- App móvil -->
+      <aside class="bcp-footer__app">
+        <h3 class="bcp-footer__app-titulo">Descarga el App Banca Móvil BCP</h3>
+        <p>Escanea el QR con tu celular y conoce más</p>
+        <a href="https://www.viabcp.com/" target="_blank" rel="noopener" aria-label="Descargar el App Banca Móvil BCP">
+          <img class="bcp-footer__qr" src="IMAGEN/footer-qr.png" width="310" height="310" alt="Código QR para descargar el App Banca Móvil BCP" loading="lazy">
+        </a>
+        <img class="bcp-footer__celular" src="IMAGEN/footer-app.jpg" width="380" height="440" alt="" loading="lazy">
+      </aside>
+    </div>
+
+    <!-- Base -->
+    <div class="bcp-footer__base">
+      <p class="bcp-footer__legal">
+        © 2026 BCP | Todos los derechos reservados. Sede Central, Centenario 156, La Molina 15026, Lima, Perú.
+        BANCO DE CREDITO DEL PERU S.A - RUC 20100047218
+      </p>
+      <ul class="bcp-footer__sellos">
+        <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener"><img src="IMAGEN/footer-alerta.jpg" width="320" height="130" alt="Alerta Genética" loading="lazy"></a></li>
+        <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener"><img src="IMAGEN/footer-libro.jpg" width="170" height="92" alt="Libro de Reclamaciones" loading="lazy"></a></li>
+        <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener"><img src="IMAGEN/footer-compromiso.jpg" width="200" height="200" alt="Compromiso" loading="lazy"></a></li>
+        <li><a href="https://www.viabcp.com/" target="_blank" rel="noopener"><img src="IMAGEN/footer-sello.jpg" width="200" height="200" alt="Sello de certificación" loading="lazy"></a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- Botón de accesibilidad (izquierda) -->
+<button type="button" class="bcp-flot bcp-flot--acc" id="acc-btn" aria-label="Opciones de accesibilidad" aria-expanded="false" aria-controls="acc-panel">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="M19.4 13.5a7.7 7.7 0 0 0 0-3l1.9-1.5-2-3.4-2.3.9a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5a7.6 7.6 0 0 0-2.6 1.5l-2.3-.9-2 3.4 1.9 1.5a7.7 7.7 0 0 0 0 3l-1.9 1.5 2 3.4 2.3-.9a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.3.9 2-3.4z"/></svg>
+</button>
+<div class="bcp-panel-flot bcp-panel-flot--acc" id="acc-panel" role="dialog" aria-label="Accesibilidad" hidden>
+  <p class="bcp-panel-flot__titulo">Accesibilidad</p>
+  <div class="bcp-acc__fila">
+    <button type="button" data-acc="menos">A−</button>
+    <button type="button" data-acc="mas">A+</button>
+  </div>
+  <button type="button" class="bcp-acc__opcion" data-acc="contraste" aria-pressed="false">Alto contraste</button>
+  <button type="button" class="bcp-acc__opcion" data-acc="reset">Restablecer</button>
+</div>
+
+<!-- Chat (derecha) -->
+<button type="button" class="bcp-flot bcp-flot--chat" id="chat-btn" aria-label="Abrir chat de ayuda" aria-expanded="false" aria-controls="chat-panel">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+</button>
+<div class="bcp-panel-flot bcp-panel-flot--chat" id="chat-panel" role="dialog" aria-label="Chat de ayuda" hidden>
+  <div class="bcp-chat__cab">
+    <span>Asistente BCP</span>
+    <button type="button" id="chat-cerrar" aria-label="Cerrar chat">✕</button>
+  </div>
+  <div class="bcp-chat__msgs" id="chat-msgs" aria-live="polite"></div>
+  <form class="bcp-chat__form" id="chat-form" autocomplete="off">
+    <input type="text" id="chat-input" placeholder="Escribe tu consulta..." aria-label="Escribe tu consulta">
+    <button type="submit">Enviar</button>
+  </form>
+</div>
+
+<script>
+(function () {
+  /* ---- Accesibilidad ---- */
+  var accBtn = document.getElementById('acc-btn');
+  var accPanel = document.getElementById('acc-panel');
+  var nivel = 1;
+  accBtn.addEventListener('click', function () {
+    var abierto = accPanel.hidden;
+    accPanel.hidden = !abierto;
+    accBtn.setAttribute('aria-expanded', String(abierto));
+  });
+  accPanel.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-acc]');
+    if (!b) return;
+    var a = b.getAttribute('data-acc');
+    if (a === 'mas') nivel = Math.min(1.3, +(nivel + 0.1).toFixed(2));
+    if (a === 'menos') nivel = Math.max(0.8, +(nivel - 0.1).toFixed(2));
+    if (a === 'contraste') {
+      var on = document.documentElement.classList.toggle('alto-contraste');
+      b.setAttribute('aria-pressed', String(on));
+    }
+    if (a === 'reset') {
+      nivel = 1;
+      document.documentElement.classList.remove('alto-contraste');
+      accPanel.querySelector('[data-acc="contraste"]').setAttribute('aria-pressed', 'false');
+    }
+    document.body.style.zoom = nivel;
+  });
+
+  /* ---- Chat ---- */
+  var chatBtn = document.getElementById('chat-btn');
+  var chatPanel = document.getElementById('chat-panel');
+  var chatMsgs = document.getElementById('chat-msgs');
+  var chatForm = document.getElementById('chat-form');
+  var chatInput = document.getElementById('chat-input');
+  var respuestas = [
+    { k: ['hola', 'buenas'], r: '¡Hola! Soy el asistente del BCP. ¿Quieres información sobre tarjetas, préstamos, cuentas o Yape?' },
+    { k: ['tarjeta', 'credito', 'crédito'], r: 'Puedes pedir tu Tarjeta de Crédito BCP en segundos desde la web o la App BCP.' },
+    { k: ['prestamo', 'préstamo'], r: 'Solicita tu préstamo 100% online y recibe tu dinero al instante.' },
+    { k: ['cuenta', 'ahorro', 'sueldo'], r: 'Abre tu cuenta de ahorros o tu Cuenta Sueldo QORE desde el botón "Abrir cuenta".' },
+    { k: ['yape'], r: 'Yape te permite enviar y recibir dinero al instante con solo el número de celular.' },
+    { k: ['horario', 'hora', 'agencia'], r: 'Encuentra tu agencia más cercana en "Ubícanos", dentro del menú Ayuda y Educación.' }
+  ];
+  function agregar(texto, quien) {
+    var d = document.createElement('div');
+    d.className = 'bcp-chat__msg bcp-chat__msg--' + quien;
+    d.textContent = texto;
+    chatMsgs.appendChild(d);
+    chatMsgs.scrollTop = chatMsgs.scrollHeight;
+  }
+  function responder(texto) {
+    var t = texto.toLowerCase();
+    for (var i = 0; i < respuestas.length; i++) {
+      for (var j = 0; j < respuestas[i].k.length; j++) {
+        if (t.indexOf(respuestas[i].k[j]) !== -1) return respuestas[i].r;
+      }
+    }
+    return 'Gracias por escribirnos. Puedes preguntarme por tarjetas, préstamos, cuentas, Yape o agencias.';
+  }
+  function abrirChat(abrir) {
+    chatPanel.hidden = !abrir;
+    chatBtn.setAttribute('aria-expanded', String(abrir));
+    if (abrir) {
+      if (!chatMsgs.children.length) agregar('¡Hola! ¿En qué podemos ayudarte hoy?', 'bot');
+      chatInput.focus();
+    }
+  }
+  chatBtn.addEventListener('click', function () { abrirChat(chatPanel.hidden); });
+  document.getElementById('chat-cerrar').addEventListener('click', function () { abrirChat(false); });
+  chatForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = chatInput.value.trim();
+    if (!v) return;
+    agregar(v, 'user');
+    chatInput.value = '';
+    setTimeout(function () { agregar(responder(v), 'bot'); }, 500);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { abrirChat(false); accPanel.hidden = true; accBtn.setAttribute('aria-expanded', 'false'); }
+  });
+})();
+</script>
+<!-- ============================================================
+  BOTONES FLOTANTES (100% HTML + CSS, sin JavaScript)
+  - Engranaje (izquierda)  -> abre la "Política de Cookies"
+  - Logo naranja (derecha)  -> abre "Comunícate con nosotros"
+  Pégalo justo antes de </body>.
+  (Borra tus botones/paneles flotantes anteriores y su <script>.)
+============================================================ -->
+<div class="bcp-flotantes">
+
+  <!-- Interruptores invisibles: hacen funcionar los paneles sin JavaScript -->
+  <input class="bcp-ctl" type="checkbox" id="bcp-cookies-chk" aria-label="Abrir la política de cookies">
+  <input class="bcp-ctl" type="checkbox" id="bcp-contacto-chk" aria-label="Abrir las opciones de contacto">
+
+  <!-- Engranaje (izquierda) -->
+  <label class="bcp-flot bcp-flot--acc" for="bcp-cookies-chk" title="Política de cookies">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+    <span class="bcp-sr">Configuración de cookies</span>
+  </label>
+
+  <!-- Logo naranja (derecha) -->
+  <label class="bcp-flot bcp-flot--chat" for="bcp-contacto-chk" title="Comunícate con nosotros">
+    <svg class="bcp-flot__abrir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-4 4v-4H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M7 8h10M7 12h7"/></svg>
+    <svg class="bcp-flot__cerrar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <span class="bcp-sr">Comunícate con nosotros</span>
+  </label>
+  <!-- Clic fuera del panel = se cierra -->
+  <label class="bcp-contacto__fondo" for="bcp-contacto-chk"><span class="bcp-sr">Cerrar</span></label>
+
+  <!-- ===== Panel: Comunícate con nosotros ===== -->
+  <section class="bcp-contacto" aria-label="Comunícate con nosotros">
+    <h2 class="bcp-contacto__titulo">Comunícate con nosotros:</h2>
+
+    <!-- Cambia el enlace por el tuyo: https://wa.me/51NUMERO -->
+    <a class="bcp-contacto__wsp" href="https://wa.me/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.6A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.3 3.2 6.5 6.5 6.5l1.2-1.5-2.2-1.2-.9.8c-1-.4-2-1.4-2.4-2.4l.8-.9-1.2-2.2z"/></svg>
+      Chatea por WhatsApp
+    </a>
+
+    <p class="bcp-contacto__sub">Otras opciones:</p>
+
+    <ul class="bcp-contacto__lista">
+      <li>
+        <a class="bcp-contacto__op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+          <svg class="bcp-contacto__img" viewBox="0 0 52 52" aria-hidden="true">
+            <circle cx="26" cy="26" r="26" fill="#8e84f2"/>
+            <g transform="rotate(-24 27 20)">
+              <rect x="13" y="11" width="28" height="16" rx="2.5" fill="#35c27a"/>
+              <circle cx="27" cy="19" r="4.5" fill="#c4f1d8"/>
+              <rect x="16" y="14" width="4" height="2" rx="1" fill="#c4f1d8"/>
+            </g>
+            <g transform="rotate(-8 28 26)">
+              <rect x="15" y="18" width="28" height="16" rx="2.5" fill="#4cd48d"/>
+              <circle cx="29" cy="26" r="4.5" fill="#d3f7e3"/>
+            </g>
+            <path d="M8 39c5-5 11-7 18-5l9-2c3-.6 4.5 2.5 2 4l-9 5c-6 3-14 3-20-2z" fill="#f4b89a"/>
+            <rect x="5" y="37" width="9" height="12" rx="2" fill="#bcd7ff" transform="rotate(-18 9 43)"/>
+          </svg>
+          <span class="bcp-contacto__texto">
+            <strong>¿Califico para un Préstamo?</strong>
+            <small>Descúbrelo en simples pasos</small>
+          </span>
+          <svg class="bcp-contacto__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="bcp-contacto__op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+          <svg class="bcp-contacto__img" viewBox="0 0 52 52" aria-hidden="true">
+            <circle cx="26" cy="26" r="26" fill="#e7f0fb"/>
+            <ellipse cx="25" cy="31" rx="15" ry="11" fill="#fff" stroke="#cfe0f3" stroke-width="1.5"/>
+            <path d="M14 22l-3-5 7 2z" fill="#fff" stroke="#cfe0f3" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="35" y="29" width="8" height="7" rx="3" fill="#f6f9fd" stroke="#cfe0f3" stroke-width="1.5"/>
+            <rect x="17" y="38" width="5" height="6" rx="2" fill="#fff" stroke="#cfe0f3" stroke-width="1.5"/>
+            <rect x="29" y="38" width="5" height="6" rx="2" fill="#fff" stroke="#cfe0f3" stroke-width="1.5"/>
+            <circle cx="31" cy="27" r="1.3" fill="#9db6d3"/>
+            <path d="M22 21h9" stroke="#cfe0f3" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="26.5" cy="13" r="5.5" fill="#ff9d2e"/>
+            <circle cx="26.5" cy="13" r="3" fill="none" stroke="#ffd08a" stroke-width="1.5"/>
+          </svg>
+          <span class="bcp-contacto__texto">
+            <strong>Quiero abrir una cuenta</strong>
+            <small>Al instante 100% online</small>
+          </span>
+          <svg class="bcp-contacto__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="bcp-contacto__op" href="https://www.viabcp.com/" target="_blank" rel="noopener">
+          <svg class="bcp-contacto__img" viewBox="0 0 52 52" aria-hidden="true">
+            <circle cx="26" cy="26" r="26" fill="#e8f3fc"/>
+            <g stroke="#ff9d2e" stroke-width="2.5" stroke-linecap="round">
+              <path d="M26 6v5M12 12l3.5 3.5M40 12l-3.5 3.5M7 24h5M45 24h-5"/>
+            </g>
+            <path d="M17 34v-8a9 9 0 0 1 18 0v8z" fill="#ff7a1a"/>
+            <path d="M21 33v-7a5 5 0 0 1 4-4.9" fill="none" stroke="#ffc27a" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="13" y="34" width="26" height="6" rx="3" fill="#2f6bff"/>
+            <rect x="9" y="41" width="34" height="5" rx="2.5" fill="#ffb7c5"/>
+          </svg>
+          <span class="bcp-contacto__texto">
+            <strong>Centro de Ayuda</strong>
+            <small>Preguntas frecuentes y dudas</small>
+          </span>
+          <svg class="bcp-contacto__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===== Pantalla: Política de Cookies ===== -->
+  <section class="bcp-cookies" aria-label="Política de Cookies">
+
+    <label class="bcp-cookies__cerrar" for="bcp-cookies-chk">
+      Cerrar
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </label>
+
+    <div class="bcp-cookies__contenedor">
+      <h2 class="bcp-cookies__titulo">Política de Cookies</h2>
+
+      <p class="bcp-cookies__txt">
+        Esta web usa cookies necesarias para su funcionamiento. Consulta nuestra
+        <a href="https://www.viabcp.com/" target="_blank" rel="noopener">Política de Privacidad de Cookies</a>
+        para más información. También puedes aceptar opcionalmente cookies de personalización, marketing y analítica;
+        su gestión se realiza en “Configuración”. Si la aceptas, tu información se tratará según la cláusula de
+        <a href="https://www.viabcp.com/" target="_blank" rel="noopener">Consentimiento para Cookies No Necesarias</a>.
+      </p>
+      <p class="bcp-cookies__txt">
+        Si autorizas, cuando visites este sitio web almacenaremos o recuperaremos información en el navegador a través de
+        cookies no necesarias. La información que captemos permitirá que el sitio funcione como esperas que lo haga y se
+        adecue de mejor manera a tus preferencias. No autorizar algunos tipos de cookies puede afectar tu experiencia en
+        el sitio, así como los servicios que te podemos ofrecer. Debajo encontrarás el detalle:
+      </p>
+
+      <!-- Personalización -->
+      <div class="bcp-cookies__bloque">
+        <div class="bcp-cookies__cab">
+          <h3>Cookies de Personalización</h3>
+          <label class="bcp-sw">
+            <input class="bcp-sw__in" type="checkbox" name="cookies-personalizacion">
+            <span class="bcp-sw__pista" aria-hidden="true"></span>
+            <span class="bcp-sr">Activar cookies de personalización</span>
+          </label>
+        </div>
+        <p class="bcp-cookies__txt">Al hacer clic en "Ver detalle", accederás a la cláusula de Consentimiento para Cookies No Necesarias, donde encontrarás el nombre de cada cookie, qué hace y cuánto tiempo se mantiene.</p>
+        <a class="bcp-cookies__detalle" href="https://www.viabcp.com/" target="_blank" rel="noopener">Ver detalle <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+
+      <!-- Marketing y Analítica -->
+      <div class="bcp-cookies__bloque">
+        <div class="bcp-cookies__cab">
+          <h3>Cookies de Marketing y Analítica</h3>
+          <label class="bcp-sw">
+            <input class="bcp-sw__in" type="checkbox" name="cookies-marketing">
+            <span class="bcp-sw__pista" aria-hidden="true"></span>
+            <span class="bcp-sr">Activar cookies de marketing y analítica</span>
+          </label>
+        </div>
+        <p class="bcp-cookies__txt">Al hacer clic en "Ver detalle", accederás a la cláusula de Consentimiento para Cookies No Necesarias, donde encontrarás el nombre de cada cookie, qué hace y cuánto tiempo se mantiene.</p>
+        <a class="bcp-cookies__detalle" href="https://www.viabcp.com/" target="_blank" rel="noopener">Ver detalle <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+
+      <!-- Necesarias (siempre activas) -->
+      <div class="bcp-cookies__bloque">
+        <div class="bcp-cookies__cab">
+          <h3>Cookies Necesarias</h3>
+          <label class="bcp-sw">
+            <input class="bcp-sw__in" type="checkbox" checked disabled>
+            <span class="bcp-sw__pista" aria-hidden="true"></span>
+            <span class="bcp-sr">Cookies necesarias (siempre activas)</span>
+          </label>
+        </div>
+        <p class="bcp-cookies__txt">Necesitamos de ellas para que el sitio se ejecute con normalidad. No las podrás deshabilitar. Si no estas de acuerdo con ellas, deberás dejar de navegar en nuestro sitio.</p>
+
+        <div class="bcp-cookies__tabla" role="table" aria-label="Cookies necesarias">
+          <div class="bcp-cookies__fila bcp-cookies__fila--cab" role="row">
+            <span role="columnheader">Nombre</span>
+            <span role="columnheader">¿Qué hace?</span>
+            <span role="columnheader">¿Para qué las necesitamos?</span>
+          </div>
+          <div class="bcp-cookies__fila" role="row">
+            <span role="cell">Cookies Propias</span>
+            <span role="cell">Garantizan un correcto despliegue de todos los componentes del sitio</span>
+            <span role="cell">Para que todo funcione como tu lo esperas.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guardar = cierra la pantalla -->
+      <div class="bcp-cookies__acciones">
+        <label class="bcp-cookies__guardar" for="bcp-cookies-chk">Guardar preferencias</label>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script>
+  (function () {
+    var tipo = document.getElementById('bcp-hoy-tipo');
+    var numero = document.getElementById('bcp-hoy-numero');
+    function ajustar() {
+      var largo = tipo.value === 'RUC' ? 9 : 8;
+      numero.maxLength = largo;
+      numero.minLength = largo;
+      numero.pattern = '[0-9]{' + largo + '}';
+      numero.title = tipo.value === 'RUC' ? 'El RUC tiene 9 números' : 'El DNI tiene 8 números';
+      numero.value = numero.value.replace(/\D/g, '').slice(0, largo);
+    }
+    numero.addEventListener('input', function () {
+      numero.value = numero.value.replace(/\D/g, '').slice(0, numero.maxLength);
+    });
+    tipo.addEventListener('change', ajustar);
+    ajustar();
+  })();
+</script>
+<div class="bcp-ayuda" id="bcp-ayuda">
+  <aside class="bcp-ayuda__panel" role="dialog" aria-modal="true" aria-labelledby="bcp-ayuda-titulo">
+    <button type="button" class="bcp-ayuda__cerrar" aria-label="Cerrar"></button>
+    <h2 class="bcp-ayuda__titulo" id="bcp-ayuda-titulo">🚨 Ayuda rápida</h2>
+    <ul class="bcp-ayuda__lista">
+      <li><a href="#">¿Cómo creo mi clave de 6 dígitos?</a></li>
+      <li><a href="#">¿Cómo activar el Token Digital?</a></li>
+      <li><a href="#">Solicita ayuda con tus deudas BCP</a></li>
+      <li><a href="#">¿Cómo cambiar mi clave de 4 dígitos (de cajero)?</a></li>
+    </ul>
+  </aside>
+</div>
+<script>
+(function () {
+  var HEADER_SELECTOR = 'header';   // selector de TU cabecera (la barra blanca con el logo BCP)
+
+  var overlay = document.getElementById('bcp-ayuda');
+  if (!overlay) return;
+  var btnCerrar = overlay.querySelector('.bcp-ayuda__cerrar');
+  var ultimoFoco = null;
+  var pendiente = false;
+
+  function posicionar() {
+    var h = document.querySelector(HEADER_SELECTOR);
+    // El gris y el panel empiezan siempre justo debajo de la cabecera.
+    // Si haces scroll y la cabecera sale de la pantalla, llegan hasta arriba (0).
+    var top = h ? h.getBoundingClientRect().bottom : 0;
+    overlay.style.setProperty('--bcp-ayuda-top', Math.max(0, top) + 'px');
+  }
+  function alScroll() {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(function () { pendiente = false; posicionar(); });
+  }
+
+  function abrir(e) {
+    if (e) e.preventDefault();
+    ultimoFoco = document.activeElement;
+    posicionar();
+    overlay.classList.add('bcp-ayuda--abierto');
+    window.addEventListener('scroll', alScroll, { passive: true });
+    window.addEventListener('resize', alScroll);
+    btnCerrar.focus();
+  }
+  function cerrar() {
+    overlay.classList.remove('bcp-ayuda--abierto');
+    window.removeEventListener('scroll', alScroll);
+    window.removeEventListener('resize', alScroll);
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+
+  document.querySelectorAll('[data-ayuda-abrir]').forEach(function (el) {
+    el.addEventListener('click', abrir);
+  });
+  btnCerrar.addEventListener('click', cerrar);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) cerrar(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && overlay.classList.contains('bcp-ayuda--abierto')) cerrar();
+  });
+})();
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  // Si se hace clic dentro del desplegable (en un enlace), no lo cierres aquí
+  if (e.target.closest('.desplegable')) return;
+
+  var titulo = e.target.closest('.item-titulo');
+  var actual = titulo ? titulo.closest('.item') : null;
+
+  // Cierra los demás
+  document.querySelectorAll('.item.abierto').forEach(function (item) {
+    if (item !== actual) item.classList.remove('abierto');
+  });
+
+  // Abre o cierra el que se tocó
+  if (actual) {
+    if (titulo.tagName === 'A') e.preventDefault();
+    actual.classList.toggle('abierto');
+  }
+});
+
+// Escape cierra todo
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.item.abierto').forEach(function (item) {
+      item.classList.remove('abierto');
+    });
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco de Crédito del Perú | ViaBCP</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#002a8d;--orange:#ff7800;--sky:#f3f7fd;--text:#55608a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Nunito Sans",Arial,sans-serif;color:var(--text);background:#f6f8fc;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1220px;margin:0 auto;padding:0 20px}
+
+/* Banner, barra superior, cabecera */
+.promo{background:linear-gradient(90deg,#0036b3 0%,#0a3bb0 45%,#7a1fa2 80%,#d3157d 100%);color:#fff;height:48px;position:relative;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15.5px;gap:10px}
+.promo button{position:absolute;right:20px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:28px;cursor:pointer;line-height:1}
+.top{background:var(--sky);font-size:13px;font-weight:600;color:var(--blue)}
+.top .wrap{display:flex;justify-content:space-between;height:32px;align-items:center}
+.top nav a{margin-right:40px;padding:7px 0}
+.top nav a.on,.top .lang a.on{border-bottom:2px solid var(--orange)}
+header{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08);position:relative;z-index:30}
+header .wrap{display:flex;align-items:center;height:64px;gap:28px}
+.logo{font-weight:800;font-style:italic;font-size:30px;color:var(--blue);letter-spacing:-1px}
+.logo b{color:var(--orange)}
+.menu{display:flex;gap:26px;font-size:14.5px;font-weight:600;color:var(--blue)}
+.menu a:after{content:"";display:inline-block;width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-3px);margin-left:8px}
+.actions{margin-left:auto;display:flex;gap:12px}
+.btn{border-radius:30px;font-size:14px;font-weight:700;padding:10px 20px;border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+.btn.search{border:2px solid #4b3fc9;color:var(--blue);background:#fff}
+.btn.ghost{border-color:#aab3cc;color:#555f7d;background:#fff;font-weight:600}
+.btn.cta{background:var(--orange);color:#fff}
+
+/* Carrusel */
+.hero{background:#eef1fb;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;min-height:340px;align-items:center;position:relative}
+.copy h1{font-size:50px;line-height:1.1;font-weight:700;color:var(--blue);margin-bottom:14px}
+.copy p{font-size:19px;color:var(--blue);margin-bottom:26px}
+.pill{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:16px;padding:14px 24px;border-radius:30px}
+.art{position:relative;height:340px}
+.blob{position:absolute;right:40px;top:-10px;width:330px;height:400px;background:linear-gradient(170deg,#ff7800,#f0540a);border-radius:50% 55% 40% 60%/35% 40% 60% 65%;transform:rotate(14deg)}
+.navy{position:absolute;left:-10px;bottom:-90px;width:300px;height:300px;border-radius:50%;background:#0a2b95}
+.art svg{position:absolute;right:0;bottom:0;width:300px;height:340px}
+.dots{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;gap:10px;background:rgba(40,50,90,.35);padding:7px 14px;border-radius:20px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;background:#b7bdd0;cursor:pointer}
+.dots button[aria-selected=true]{background:var(--blue)}
+
+/* ¿Qué necesitas hacer hoy? */
+.today{padding:64px 0 120px}
+.two{display:grid;grid-template-columns:560px 1fr;gap:100px}
+.today h2{font-size:32px;font-weight:600;color:var(--blue);margin-bottom:46px}
+.tiles{display:grid;grid-template-columns:repeat(4,80px);gap:20px 56px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13.5px;line-height:1.35;text-align:center;position:relative;background:none;border:0;font-family:inherit;color:var(--text);cursor:pointer;width:80px}
+.tile i{width:80px;height:80px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center;transition:box-shadow .2s}
+.tile.round i{border-radius:50%}
+.tile:hover i{box-shadow:0 4px 14px rgba(0,42,141,.25)}
+.tile svg{width:30px;height:30px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tag{position:absolute;top:-8px;right:-6px;z-index:1;background:var(--blue);color:#fff;font-size:11px;font-weight:700;padding:2px 9px;border-radius:6px 6px 6px 0}
+.espacio{background:#fff;border-radius:16px;box-shadow:0 2px 14px rgba(0,0,0,.1);padding:36px 40px;position:relative;margin-top:28px;max-width:640px}
+.chip{position:absolute;top:-8px;left:-4px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:4px 8px;border-radius:6px 6px 6px 0}
+.espacio h3{font-size:33px;line-height:1.2;color:var(--blue);font-weight:600;margin:8px 0 18px}
+.espacio p{font-size:14px;margin-bottom:10px}
+.doc{display:flex;border:1px solid #9aa3b5;border-radius:8px;overflow:hidden;height:50px;margin-bottom:34px}
+.doc select{border:0;border-right:1px solid #c9cedb;padding:0 14px;font:inherit;font-weight:700;color:#222;background:#fff}
+.doc input{flex:1;border:0;padding:0 16px;font:inherit;font-size:16px;min-width:0}
+.espacio small{font-size:10.5px;line-height:1.5;display:block}
+
+/* Botones flotantes */
+.fab{position:fixed;bottom:44px;width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:10}
+.fab.set{left:10px;background:#888d96}
+.fab.chat{right:14px;background:var(--orange)}
+
+/* Panel Ayuda rápida (queda debajo de la cabecera) */
+.overlay{position:fixed;left:0;right:0;bottom:0;top:var(--top,0px);background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:20}
+.overlay.open{opacity:1;visibility:visible}
+.panel{position:absolute;top:0;right:0;height:100%;width:min(576px,100%);background:#fff;padding:83px 48px 40px;transform:translateX(100%);transition:transform .3s ease;overflow-y:auto}
+.overlay.open .panel{transform:none}
+.close{position:absolute;top:36px;right:48px;width:32px;height:32px;background:none;border:0;cursor:pointer;color:var(--orange)}
+.close:before,.close:after{content:"";position:absolute;left:50%;top:50%;width:16px;height:3px;background:currentColor;border-radius:2px}
+.close:before{transform:translate(-50%,-50%) rotate(45deg)}
+.close:after{transform:translate(-50%,-50%) rotate(-45deg)}
+.panel h2{text-align:center;font-size:21px;font-weight:600;color:#333;margin:-14px 0 52px}
+.list{list-style:none}
+.list li{border-bottom:1px solid #e5e7eb}
+.list li:first-child{border-top:1px solid #e5e7eb}
+.list a{display:flex;justify-content:space-between;align-items:center;padding:17px 16px;font-size:14px;color:#333}
+.list a:hover{background:#f6f8fc}
+.list a:after{content:"";width:7px;height:7px;border-right:2px solid #8a8f9a;border-top:2px solid #8a8f9a;transform:rotate(45deg);flex:none;margin-left:12px}
+
+:focus-visible{outline:3px solid #4b3fc9;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.panel,.overlay{transition:none}}
+@media(max-width:1000px){
+  .menu,.btn.ghost,.top nav a:not(.on){display:none}
+  .hero .wrap{grid-template-columns:1fr}.copy{padding:36px 0 0}.copy h1{font-size:34px}
+  .art{height:240px}.art svg{width:210px;height:240px;right:20px}.blob{width:230px;height:290px;right:50px}.navy{display:none}
+  .two{grid-template-columns:1fr;gap:50px}
+}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,80px);gap:24px 60px;justify-content:center}.btn.search{display:none}.panel{padding:83px 24px 30px}.close{right:24px}}
+</style>
+</head>
+<body>
+
+<div class="promo" id="promo">
+  <span>💳</span><a href="#">Descubre si tienes una tarjeta preaprobada 👈</a><span>→</span>
+  <button aria-label="Cerrar aviso" id="promoClose">×</button>
+</div>
+
+<div class="top"><div class="wrap">
+  <nav><a class="on" href="#">Personas</a><a href="#">PyMES</a><a href="#">Empresas</a></nav>
+  <div class="lang"><a class="on" href="#">Español</a> / <a href="#">Quechua</a></div>
+</div></div>
+
+<header id="hdr"><div class="wrap">
+  <a class="logo" href="#">›BCP<b>›</b></a>
+  <nav class="menu"><a href="#">Productos</a><a href="#">Soluciones Digitales</a><a href="#">Beneficios</a><a href="#">Ayuda y Educación</a></nav>
+  <div class="actions">
+    <button class="btn search">🔍 Buscar</button>
+    <button class="btn ghost">Abrir cuenta</button>
+    <button class="btn cta">🔒 Banca por Internet</button>
+  </div>
+</div></header>
+
+<!-- Carrusel principal -->
+<section class="hero"><div class="wrap">
+  <div class="copy">
+    <h1 id="hTitle"></h1>
+    <p id="hSub"></p>
+    <a class="pill" id="hBtn" href="#"></a>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="blob"></div><div class="navy"></div>
+    <svg viewBox="0 0 300 340">
+      <path d="M40 340c0-80 30-120 100-130h50c60 10 80 60 80 130z" fill="#2b3a67"/>
+      <path d="M120 215c0-40 4-60 25-70h20c20 10 24 30 24 70z" fill="#d9a07a"/>
+      <circle cx="150" cy="95" r="52" fill="#e0a37f"/>
+      <path d="M96 100c-10-60 40-84 76-66 34 16 40 56 32 96-4-30-12-44-26-52-26 10-54 4-82 22z" fill="#2a1a14"/>
+      <circle cx="132" cy="98" r="14" fill="none" stroke="#3a3a3a" stroke-width="3"/><circle cx="170" cy="98" r="14" fill="none" stroke="#3a3a3a" stroke-width="3"/>
+      <path d="M138 130q12 10 24 0" stroke="#a8352e" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M200 205l-20-60" stroke="#e0a37f" stroke-width="22" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="dots" id="dots" role="tablist" aria-label="Diapositivas"></div>
+</div></section>
+
+<!-- ¿Qué necesitas hacer hoy? -->
+<section class="today"><div class="wrap two">
+  <div>
+    <h2>¿Qué necesitas hacer hoy?</h2>
+    <div class="tiles">
+      <a class="tile" href="#"><span class="tag">Sorteo</span><i><svg viewBox="0 0 24 24"><path d="M5 12c0-3 3-5 7-5s7 2 7 5-2 5-4 6v2h-3v-1h-2v1H7v-2c-1-1-2-2-2-4z"/><circle cx="15" cy="11" r=".6"/></svg></i>Abrir una cuenta</a>
+      <a class="tile" href="#"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></i>Obtener una Tarjeta</a>
+      <a class="tile" href="#"><i><svg viewBox="0 0 24 24"><path d="M9 4h6l-1.5 3h-3zM8 21c-3-1-4-5-1-9l3-5h4l3 5c3 4 2 8-1 9z"/></svg></i>Solicitar un Préstamo</a>
+      <a class="tile" href="#"><i><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1"/><circle cx="12" cy="12" r="2"/></svg></i>Adelantar mi Sueldo</a>
+      <a class="tile" href="#"><span class="tag">Promo</span><i><svg viewBox="0 0 24 24"><path d="M5 15v-3l2-5h10l2 5v3zM5 15v3h3v-3m8 0v3h3v-3M7 12h10"/></svg></i>SOAT Virtual</a>
+      <a class="tile" href="#"><i><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></i>Proteger mis Tarjetas</a>
+      <a class="tile" href="#"><i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M9 15l6-6"/><circle cx="9" cy="9" r=".8"/><circle cx="15" cy="15" r=".8"/></svg></i>Ver mis Beneficios</a>
+      <button class="tile round" id="open" aria-haspopup="dialog"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1-1.5 2"/><circle cx="12" cy="16.5" r=".6"/></svg></i>Ir a Ayuda Rápida</button>
+    </div>
+  </div>
+  <aside class="espacio">
+    <span class="chip">Mi Espacio BCP</span>
+    <h3>¡Conoce tus productos preaprobados!</h3>
+    <p>Solo con tu número de documento.<br>Para clientes y no clientes BCP.</p>
+    <div class="doc"><select aria-label="Tipo de documento"><option>DNI</option><option>CE</option><option>Pasaporte</option></select><input type="text" inputmode="numeric" placeholder="Nro Documento" aria-label="Número de documento"></div>
+    <small>Declaro conocer que esta información será utilizada únicamente para los fines de este proceso, y será tratada según lo indicado en la <b>Política de Privacidad (Protección de Datos Personales)</b>.</small>
+  </aside>
+</div></section>
+
+<button class="fab set" aria-label="Configuración de cookies"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M19.4 13a7.9 7.9 0 000-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 00-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.9 7.9 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z"/></svg></button>
+<button class="fab chat" aria-label="Abrir chat"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h12a2 2 0 012 2v7a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V6a2 2 0 012-2zm16 5h1a1 1 0 011 1v8l-3-2h-6v-2h5a2 2 0 002-2z"/></svg></button>
+
+<!-- Panel Ayuda rápida -->
+<div class="overlay" id="overlay">
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="ttl">
+    <button class="close" id="close" aria-label="Cerrar"></button>
+    <h2 id="ttl">🚨 Ayuda rápida</h2>
+    <ul class="list">
+      <li><a href="#">¿Cómo creo mi clave de 6 dígitos?</a></li>
+      <li><a href="#">¿Cómo activar el Token Digital?</a></li>
+      <li><a href="#">Solicita ayuda con tus deudas BCP</a></li>
+      <li><a href="#">¿Cómo cambiar mi clave de 4 dígitos (de cajero)?</a></li>
+    </ul>
+  </aside>
+</div>
+
+<script>
+/* ---------- Banner superior ---------- */
+document.getElementById('promoClose').onclick = () => document.getElementById('promo').remove();
+
+/* ---------- Carrusel (textos de ejemplo salvo el 4.º) ---------- */
+const slides = [
+  { t: 'Adelanta tu sueldo en 3 pasos', s: 'Desde S/ 50 hasta S/ 2,500', b: 'Solicítalo ahora' },
+  { t: 'Obtén tu SOAT Digital desde S/ 47', s: 'Incl. IGV, 100% online', b: 'Cotiza tu SOAT' },
+  { t: 'Protege tu dinero de robos y fraudes', s: 'Seguro Protección de Tarjetas', b: 'Conoce más' },
+  { t: '¡Gana uno de los 20 premios de S/50,000!', s: 'Compra con tus Tarjetas BCP', b: 'Regístrate aquí' }
+];
+const hT = document.getElementById('hTitle'), hS = document.getElementById('hSub'),
+      hB = document.getElementById('hBtn'), dots = document.getElementById('dots');
+let cur = 3, timer;
+
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.setAttribute('role', 'tab');
+  d.setAttribute('aria-label', 'Diapositiva ' + (i + 1));
+  d.onclick = () => { show(i); restart(); };
+  dots.appendChild(d);
+});
+function show(i) {
+  cur = i;
+  hT.textContent = slides[i].t; hS.textContent = slides[i].s; hB.textContent = slides[i].b;
+  [...dots.children].forEach((d, k) => d.setAttribute('aria-selected', k === i));
+}
+function restart() { clearInterval(timer); timer = setInterval(() => show((cur + 1) % slides.length), 6000); }
+show(cur); restart();
+
+/* ---------- Panel Ayuda rápida ---------- */
+const overlay = document.getElementById('overlay'),
+      openBtn = document.getElementById('open'),
+      closeBtn = document.getElementById('close');
+
+function abrir() {
+  // El fondo oscuro empieza justo debajo de la cabecera
+  const bottom = document.getElementById('hdr').getBoundingClientRect().bottom;
+  overlay.style.setProperty('--top', Math.max(0, bottom) + 'px');
+  overlay.classList.add('open');
+  closeBtn.focus();
+}
+function cerrar() { overlay.classList.remove('open'); openBtn.focus(); }
+
+openBtn.addEventListener('click', abrir);
+closeBtn.addEventListener('click', cerrar);
+overlay.addEventListener('click', e => { if (e.target === overlay) cerrar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) cerrar(); });
+</script>
+</body>
+</html>

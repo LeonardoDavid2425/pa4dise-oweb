@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="IMAGEN/pacificoooo1.png">
+<title>SOAT Digital | BCP</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#002a8d;--pink:#e8386f;--cyan:#0096c7;--ink:#2b2f3a;--gray:#f6f7fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Nunito Sans",Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+header{background:var(--navy);height:64px;color:#fff}
+header .wrap{display:flex;align-items:center;height:100%}
+.logo{font-weight:800;font-style:italic;font-size:34px;letter-spacing:-1px}
+.logo b{color:#ff7800}
+header nav{margin-left:auto;display:flex;gap:40px;font-size:15px;font-weight:600}
+header nav a:hover{text-decoration:underline}
+
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;padding-top:62px;padding-bottom:70px;position:relative}
+h1{font-size:64px;line-height:1.05;color:var(--pink);font-weight:700;letter-spacing:-.5px}
+.from{font-size:54px;color:var(--cyan);font-weight:600;margin-top:18px}
+.from small{font-size:17px;font-weight:600;margin-left:6px}
+.proof{position:absolute;right:20px;top:62px;text-align:right;font-size:14.5px;line-height:1.4}
+form{margin-top:90px;width:440px;max-width:100%}
+#placa{width:100%;height:54px;border:1px solid #9aa3b5;border-radius:10px;text-align:center;font:inherit;font-size:18px;color:var(--ink);text-transform:uppercase;letter-spacing:1px}
+#placa::placeholder{text-transform:none;letter-spacing:0;color:#7d8596}
+.legal{font-size:13px;color:#555d70;line-height:1.55;margin:18px 12px 14px}
+.legal a{color:#0b8ad6;text-decoration:underline}
+.chk{display:flex;gap:10px;font-size:15.5px;line-height:1.3;color:#4a5163;margin-bottom:18px;cursor:pointer}
+.chk input{appearance:none;flex:none;width:22px;height:22px;border:1px solid #9aa3b5;border-radius:5px;background:#fff;cursor:pointer;margin-top:2px}
+.chk input:checked{background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.8' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat;border-color:var(--navy)}
+.go{width:100%;height:52px;border:0;border-radius:30px;font:inherit;font-weight:700;font-size:17px;color:#fff;background:var(--navy);cursor:pointer}
+.go:disabled{background:#b3b3b3;cursor:not-allowed}
+.msg{margin-top:12px;font-size:14px;color:var(--navy);font-weight:600;min-height:20px}
+
+.art{display:grid;place-items:center;padding-top:60px}
+.art svg{width:300px;height:280px}
+
+.cubre{background:var(--gray);padding:64px 0 90px;text-align:center}
+.cubre h2{font-size:28px;font-weight:700;color:#262a35}
+.cubre .sub{font-size:15.5px;margin:22px 0 54px;color:#444b5c}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:left}
+.card{background:#fff;border:1px solid #dfe3ec;border-radius:16px;padding:26px 22px}
+.card .ic{width:46px;height:46px;border-radius:50%;background:#e4edff;display:grid;place-items:center;margin-bottom:18px}
+.card h3{font-size:18px;color:var(--navy);margin-bottom:8px}
+.card p{font-size:15px;line-height:1.5}
+
+.captcha{position:fixed;right:0;bottom:12px;width:70px;height:60px;background:#f9f9f9;border-radius:3px 0 0 3px;box-shadow:0 0 5px rgba(0,0,0,.4);display:grid;place-items:center}
+
+:focus-visible{outline:3px solid #4b3fc9;outline-offset:2px}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:40px}
+  .proof{position:static;text-align:left;margin-bottom:24px}
+  h1{font-size:44px}.from{font-size:38px}form{margin-top:36px}
+  .art{padding:0}.cards{grid-template-columns:1fr 1fr}
+  header nav{gap:18px;font-size:13px}
+}
+@media(max-width:560px){.cards{grid-template-columns:1fr}header nav a:last-child{display:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#">›BCP<b>›</b></a>
+  <nav><a href="#cubre">¿Qué te brinda SOAT?</a><a href="#cubre">Preguntas frecuentes</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Obtén tu SOAT Digital</h1>
+    <p class="from">desde S/ 47 <small>Incl. IGV</small></p>
+    <form id="f" novalidate>
+      <input id="placa" type="text" maxlength="7" placeholder="Ingresa tu número de placa" autocomplete="off" aria-label="Número de placa">
+      <p class="legal">Al continuar declaro haber leído y acepto la <a href="#">Política de Privacidad</a><br>Términos y condiciones de la Campaña <a href="#">aquí</a></p>
+      <label class="chk"><input id="ok" type="checkbox"><span>Declaro conocer que esta información será utilizada únicamente para los fines de este proceso, y será tratada según lo indicado en la Política de privacidad</span></label>
+      <button class="go" id="go" disabled>Cotizar mi SOAT</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 300 280">
+      <ellipse cx="120" cy="190" rx="95" ry="38" fill="none" stroke="#2f8bff" stroke-width="4" transform="rotate(-20 120 190)" opacity=".8"/>
+      <rect x="180" y="12" width="104" height="170" rx="14" fill="#1f5fe0" transform="rotate(6 232 97)"/>
+      <rect x="188" y="22" width="88" height="150" rx="9" fill="#2d78ff" transform="rotate(6 232 97)"/>
+      <g transform="rotate(6 232 97)" fill="#fff" font-weight="800" text-anchor="middle">
+        <text x="232" y="52" font-size="12">TU SOAT</text>
+        <text x="232" y="68" font-size="6" font-weight="600">desde solo</text>
+        <text x="232" y="100" font-size="30" font-style="italic">S/47</text>
+        <text x="232" y="112" font-size="6" font-weight="600">al mes</text>
+        <rect x="204" y="148" width="56" height="14" rx="3" fill="#1649b8"/><text x="232" y="158" font-size="7">COMPRAR</text>
+      </g>
+      <path d="M40 215l30-100c4-14 22-18 34-6l24 28-20 70z" fill="#2b2b33"/>
+      <path d="M78 150c-6-28 24-48 52-36l26 22-12 40z" fill="#d6452c"/>
+      <circle cx="108" cy="92" r="20" fill="#f0b48f"/>
+      <path d="M90 88c2-18 28-22 36-6-12-4-24-2-36 6z" fill="#3a2418"/>
+      <path d="M150 140l40-26" stroke="#d6452c" stroke-width="12" stroke-linecap="round"/>
+      <path d="M118 160l66 40 40 26" stroke="#3b66a8" stroke-width="22" stroke-linecap="round" fill="none"/>
+      <ellipse cx="236" cy="236" rx="22" ry="8" fill="#333" transform="rotate(-20 236 236)"/>
+      <circle cx="70" cy="62" r="18" fill="#2f8bff" opacity=".85"/><circle cx="160" cy="48" r="10" fill="#2f8bff" opacity=".85"/>
+      <circle cx="248" cy="212" r="14" fill="#2f8bff" opacity=".85"/>
+    </svg>
+  </div>
+  <p class="proof">Somos más de<br><b>5 millones de personas</b><br>protegidas con Pacífico</p>
+</div></section>
+
+<section class="cubre" id="cubre"><div class="wrap">
+  <h2>¿Que te cubre tu SOAT BCP?</h2>
+  <p class="sub">Maneja seguro y evita multas este verano</p>
+  <div class="cards">
+    <div class="card"><div class="ic">🏥</div><h3>Atención médica</h3><p>Cobertura por gastos médicos, hospitalarios y de rehabilitación tras un accidente.</p></div>
+    <div class="card"><div class="ic">🛡️</div><h3>Muerte accidental</h3><p>Indemnización para los beneficiarios en caso de fallecimiento por accidente de tránsito.</p></div>
+    <div class="card"><div class="ic">🩼</div><h3>Invalidez permanente</h3><p>Compensación si el accidente deja una invalidez total o parcial permanente.</p></div>
+    <div class="card"><div class="ic">🕊️</div><h3>Gastos de sepelio</h3><p>Apoyo económico para los gastos de sepelio de las víctimas.</p></div>
+  </div>
+</div></section>
+
+<div class="captcha" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8 4l3 3 5-5z" fill="#1c3aa9"/><path d="M12 2v6l4 4 6-1A10 10 0 0012 2z" fill="#4285f4"/><path d="M22 11l-6 1-4 4 3 6a10 10 0 007-11z" fill="#bbb"/></svg></div>
+
+<script>
+const p=document.getElementById('placa'),ok=document.getElementById('ok'),go=document.getElementById('go'),m=document.getElementById('msg');
+const valid=()=>/^[A-Z0-9]{6,7}$/.test(p.value.replace(/-/g,'').toUpperCase());
+const upd=()=>{go.disabled=!(valid()&&ok.checked)};
+p.addEventListener('input',upd);ok.addEventListener('change',upd);
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!go.disabled)m.textContent='Cotizando el SOAT de la placa '+p.value.toUpperCase()+'… (demo)';
+});
+</script>
+</body>
+</html>

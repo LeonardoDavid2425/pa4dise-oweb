@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="IMAGEN/favicon.jpeg">
+<title>Protección de Tarjetas Plus | BCP </title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#002a8d;--hero:#0036b3;--orange:#ff7800;--sky:#f3f7fd;--text:#4a5578}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Nunito Sans",Arial,sans-serif;color:var(--text);background:#fff}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1220px;margin:0 auto;padding:0 20px}
+
+/* Banner promocional */
+.promo{background:linear-gradient(90deg,#0036b3 0%,#0a3bb0 45%,#7a1fa2 80%,#d3157d 100%);color:#fff;height:44px;position:relative;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15.5px;gap:10px}
+.promo button{position:absolute;right:20px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+
+/* Barra superior */
+.top{background:var(--sky);font-size:13px;font-weight:600;color:var(--blue)}
+.top .wrap{display:flex;justify-content:space-between;height:32px;align-items:center}
+.top nav a{margin-right:40px;padding:7px 0}
+.top nav a.on,.top .lang a.on{border-bottom:2px solid var(--orange)}
+
+/* Cabecera */
+header{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08);position:relative;z-index:5}
+header .wrap{display:flex;align-items:center;height:64px;gap:28px}
+.logo{font-weight:800;font-style:italic;font-size:30px;color:var(--blue);letter-spacing:-1px}
+.logo b{color:var(--orange)}
+.menu{display:flex;gap:26px;font-size:14.5px;font-weight:600;color:var(--blue)}
+.menu a:after{content:"";display:inline-block;width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-3px);margin-left:8px}
+.actions{margin-left:auto;display:flex;gap:12px}
+.btn{border-radius:30px;font-size:14px;font-weight:700;padding:10px 20px;border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+.btn.search{border-color:#4b3fc9;color:var(--blue);background:#fff}
+.btn.ghost{border-color:#aab3cc;color:#555f7d;background:#fff;font-weight:600}
+.btn.cta{background:var(--orange);color:#fff}
+
+/* Hero */
+.hero{background:var(--hero);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;min-height:344px;align-items:center}
+.eyebrow{font-size:15px;font-weight:600;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:35px;line-height:1.2;font-weight:600;margin-bottom:22px}
+.scan{display:flex;align-items:center;gap:24px}
+.qr{background:#fff;padding:7px;border-radius:3px}
+.qr svg{display:block;width:80px;height:80px}
+.scan p{font-weight:700;font-size:16px;line-height:1.5;max-width:260px}
+.art{position:relative;height:344px}
+.blob{position:absolute;left:20px;top:-8px;width:320px;height:380px;background:linear-gradient(170deg,#ff7800,#f0540a);border-radius:50% 55% 40% 60%/35% 40% 60% 65%;transform:rotate(-6deg)}
+.navy{position:absolute;left:-40px;bottom:-70px;width:200px;height:200px;border-radius:50%;background:#0a2b95}
+.art svg{position:absolute;left:0;bottom:0;width:360px;height:344px}
+.sbs{position:absolute;right:66px;bottom:22px;font-size:11px;font-weight:800}
+
+/* Cubierto por */
+.cov{padding:58px 0 110px;text-align:center}
+.cov h2{font-size:32px;font-weight:600;color:var(--blue);margin-bottom:44px}
+.grid{display:grid;grid-template-columns:repeat(3,300px);justify-content:center;gap:46px}
+.ic{width:72px;height:72px;border-radius:50%;margin:0 auto 32px;display:grid;place-items:center}
+.item h3{font-size:18px;color:var(--blue);font-weight:600;margin-bottom:16px}
+.item p{font-size:16px;line-height:1.5}
+
+/* Flotantes */
+.fab{position:fixed;bottom:44px;width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.fab.set{left:12px;background:#888d96}
+.fab.chat{right:12px;background:var(--orange)}
+
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #4b3fc9}
+@media(max-width:900px){
+  .menu,.btn.ghost,.top nav a:not(.on){display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero .wrap>div:first-child{padding:36px 0 10px}
+  .art{height:260px}.art svg{width:280px;height:260px;left:50%;transform:translateX(-50%)}
+  .blob{width:240px;height:300px;left:50%;margin-left:-110px}.navy,.sbs{display:none}
+  h1{font-size:28px}.grid{grid-template-columns:1fr;gap:40px}
+  .promo{font-size:13px;padding-right:40px}
+}
+@media(max-width:560px){.btn.search{display:none}}
+</style>
+</head>
+<body>
+
+<div class="promo" id="promo">
+  <span>💳</span><a href="#">Descubre si tienes una tarjeta preaprobada 👈</a><span>→</span>
+  <button aria-label="Cerrar aviso" onclick="document.getElementById('promo').remove()">×</button>
+</div>
+
+<div class="top"><div class="wrap">
+  <nav><a class="on" href="#">Personas</a><a href="#">PyMES</a><a href="#">Empresas</a></nav>
+  <div class="lang"><a class="on" href="#">Español</a> / <a href="#">Quechua</a></div>
+</div></div>
+
+<header><div class="wrap">
+  <a class="logo" href="#">›BCP<b>›</b></a>
+  <nav class="menu"><a href="#">Productos</a><a href="#">Soluciones Digitales</a><a href="#">Beneficios</a><a href="#">Ayuda y Educación</a></nav>
+  <div class="actions">
+    <button class="btn search">✦ Buscar</button>
+    <button class="btn ghost">Abrir cuenta</button>
+    <button class="btn cta">🔒 Banca por Internet</button>
+  </div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">Seguro Protección de Tarjetas</div>
+    <h1>Protege tu dinero de robos y fraudes</h1>
+    <div class="scan">
+      <div class="qr"><svg id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges" role="img" aria-label="Código QR"></svg></div>
+      <p>Escanea el código y asegúrate desde tu App del BCP</p>
+    </div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="blob"></div><div class="navy"></div>
+    <svg viewBox="0 0 360 344">
+      <path d="M40 150l70-28 20 190-60 32z" fill="#fff"/><path d="M60 176l60-30 12 160-50 28z" fill="#d9b48c"/>
+      <path d="M118 344c-4-90 4-150 24-170h80c20 20 30 80 30 170z" fill="#fff"/>
+      <path d="M140 180c0-30 10-50 30-60h50c16 10 22 36 20 70l-20 40h-70z" fill="#6cc3d3"/>
+      <rect x="170" y="190" width="70" height="60" fill="#d9a07a" opacity=".0"/>
+      <ellipse cx="195" cy="258" rx="40" ry="10" fill="#d9a07a"/>
+      <circle cx="190" cy="82" r="38" fill="#e0a37f"/>
+      <path d="M150 90c-8-44 30-66 58-50 24 12 30 40 28 70 6 20 4 40-4 56-6-30-10-50-22-60-20 6-40-2-60-16z" fill="#4a2417"/>
+      <path d="M160 70c10-18 34-24 52-12" stroke="#2aa6a6" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M180 100q10 10 22 0" stroke="#a8352e" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g transform="rotate(-6 270 100)"><rect x="236" y="60" width="86" height="54" rx="6" fill="#d8b24a"/><rect x="242" y="68" width="18" height="6" fill="#fff" opacity=".7"/><rect x="242" y="96" width="50" height="4" fill="#fff" opacity=".4"/></g>
+      <path d="M232 120l-30 50" stroke="#e0a37f" stroke-width="12" stroke-linecap="round"/>
+    </svg>
+    <span class="sbs" style="right:-260px">SBS N°RG2004100228</span>
+  </div>
+</div></section>
+
+<section class="cov"><div class="wrap">
+  <h2>Estás cubierto por</h2>
+  <div class="grid">
+    <div class="item"><div class="ic" style="background:#e2eefc"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="10" y="8" width="26" height="20" rx="2" fill="#fff" stroke="#2d6bf0" stroke-width="2"/><path d="M23 12l5 9H18z" fill="#ff7800"/><path d="M2 26c6-8 10-6 12-2" stroke="#f9b4c4" stroke-width="6" stroke-linecap="round" fill="none"/></svg></div>
+      <h3>Fraude por internet y otros</h3><p>Si roban tus tarjetas y realizan compras en internet o establecimientos comerciales</p></div>
+    <div class="item"><div class="ic" style="background:#fdeedd"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="12" y="22" width="16" height="10" rx="2" fill="#2d6bf0"/><path d="M14 22c0-12 12-12 12 0z" fill="#ff7800"/><path d="M20 4v4M8 10l3 3M32 10l-3 3" stroke="#ffb938" stroke-width="2" stroke-linecap="round"/><path d="M4 34c6-6 12-4 18-2" stroke="#f9b4c4" stroke-width="6" stroke-linecap="round" fill="none"/></svg></div>
+      <h3>Transferencias no reconocidas</h3><p>Si un extraño transfiere tu dinero a otra cuenta desde el App Banca Móvil BCP o Yape antes de que bloquees tus tarjetas</p></div>
+    <div class="item"><div class="ic" style="background:#9a7ff0"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="10" y="4" width="14" height="22" rx="2" fill="#27c4a8" transform="rotate(-12 17 15)"/><rect x="18" y="6" width="14" height="22" rx="2" fill="#2ad8b4" transform="rotate(8 25 17)"/><path d="M14 36c2-10 8-12 12-10l8-4" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="30" y="30" width="6" height="8" fill="#2d6bf0" transform="rotate(30 33 34)"/></svg></div>
+      <h3>Retiros en cajero o agente</h3><p>Si te roban el dinero que acabas de retirar del cajero o Agente</p></div>
+  </div>
+</div></section>
+
+<button class="fab set" aria-label="Configuración de cookies"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M19.4 13a7.9 7.9 0 000-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 00-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.9 7.9 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z"/></svg></button>
+<button class="fab chat" aria-label="Abrir chat"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h12a2 2 0 012 2v7a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V6a2 2 0 012-2zm16 5h1a1 1 0 011 1v8l-3-2h-6v-2h5a2 2 0 002-2z"/></svg></button>
+
+<script>
+// QR decorativo (patrón de ejemplo, no escaneable)
+const s=document.getElementById('qr'),n=25;let h='',seed=11;
+const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+const fd=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#000"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#000"/>`;
+const inF=(i,j)=>(i<8&&j<8)||(i>n-9&&j<8)||(i<8&&j>n-9);
+for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(!inF(i,j)&&r()>.5)h+=`<rect x="${i}" y="${j}" width="1" height="1"/>`;
+s.innerHTML=h+fd(0,0)+fd(n-7,0)+fd(0,n-7);
+</script>
+</body>
+</html>
